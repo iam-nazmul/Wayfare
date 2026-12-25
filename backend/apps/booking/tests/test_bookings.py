@@ -148,9 +148,7 @@ def test_seats_taken_between_search_and_booking_are_a_conflict(client, offer_id)
 def test_an_expired_offer_cannot_be_booked(client, offer_id):
     from apps.booking.models import Offer
 
-    Offer.objects.filter(offer_id=offer_id).update(
-        expires_at=timezone.now() - timedelta(minutes=1)
-    )
+    Offer.objects.filter(offer_id=offer_id).update(expires_at=timezone.now() - timedelta(minutes=1))
 
     response = create(client, offer_id)
 
@@ -256,9 +254,7 @@ def test_a_wrong_surname_is_a_404_not_a_403(client, offer_id):
 
 def test_expired_holds_are_released_and_the_booking_expires(client, offer_id):
     pnr = create(client, offer_id).data["pnr"]
-    Booking.objects.filter(pnr=pnr).update(
-        hold_expires_at=timezone.now() - timedelta(minutes=1)
-    )
+    Booking.objects.filter(pnr=pnr).update(hold_expires_at=timezone.now() - timedelta(minutes=1))
 
     assert release_expired_holds() == 1
 
@@ -271,9 +267,7 @@ def test_expired_holds_are_released_and_the_booking_expires(client, offer_id):
 
 def test_releasing_holds_twice_does_not_double_refund(client, offer_id):
     pnr = create(client, offer_id).data["pnr"]
-    Booking.objects.filter(pnr=pnr).update(
-        hold_expires_at=timezone.now() - timedelta(minutes=1)
-    )
+    Booking.objects.filter(pnr=pnr).update(hold_expires_at=timezone.now() - timedelta(minutes=1))
 
     release_expired_holds()
     assert release_expired_holds() == 0

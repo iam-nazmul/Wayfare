@@ -93,9 +93,7 @@ class UserRole(TimestampedModel):
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(
-                fields=["user", "role", "agency"], name="uniq_user_role_agency"
-            )
+            models.UniqueConstraint(fields=["user", "role", "agency"], name="uniq_user_role_agency")
         ]
 
     def __str__(self) -> str:
@@ -105,9 +103,7 @@ class UserRole(TimestampedModel):
 class AgencyMember(TimestampedModel):
     agency = models.ForeignKey(Agency, on_delete=models.CASCADE, related_name="members")
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name="agency_memberships")
-    role = models.CharField(
-        max_length=20, choices=RoleCode.choices, default=RoleCode.AGENCY_AGENT
-    )
+    role = models.CharField(max_length=20, choices=RoleCode.choices, default=RoleCode.AGENCY_AGENT)
     commission_pct = models.DecimalField(max_digits=5, decimal_places=2, default=0)
 
     class Meta:

@@ -39,9 +39,7 @@ TRANSITIONS: MappingProxyType[str, frozenset[str]] = MappingProxyType(
                 BookingStatus.CANCELLED,
             }
         ),
-        BookingStatus.CHANGE_PENDING: frozenset(
-            {BookingStatus.TICKETED, BookingStatus.CANCELLED}
-        ),
+        BookingStatus.CHANGE_PENDING: frozenset({BookingStatus.TICKETED, BookingStatus.CANCELLED}),
         BookingStatus.DISRUPTED: frozenset(
             {BookingStatus.REBOOKED, BookingStatus.REFUND_PENDING, BookingStatus.CANCELLED}
         ),
@@ -58,9 +56,7 @@ def can_transition(from_status: str, to_status: str) -> bool:
     return to_status in TRANSITIONS.get(from_status, frozenset())
 
 
-def transition(
-    booking: Booking, to_status: str, *, actor=None, reason: str = ""
-) -> Booking:
+def transition(booking: Booking, to_status: str, *, actor=None, reason: str = "") -> Booking:
     """The only way a booking changes status.
 
     Bumps ``version`` in the same statement so a concurrent ``If-Match`` writer loses cleanly,
@@ -69,9 +65,7 @@ def transition(
     from_status = booking.status
 
     if not can_transition(from_status, to_status):
-        raise InvalidTransition(
-            f"A booking cannot go from {from_status} to {to_status}."
-        )
+        raise InvalidTransition(f"A booking cannot go from {from_status} to {to_status}.")
 
     fields = {"status": to_status, "version": F("version") + 1}
 
@@ -84,9 +78,7 @@ def transition(
     # race here rather than overwriting its decision.
     if Booking.objects.filter(pk=booking.pk, status=from_status).update(**fields) == 0:
         booking.refresh_from_db()
-        raise InvalidTransition(
-            f"A booking cannot go from {booking.status} to {to_status}."
-        )
+        raise InvalidTransition(f"A booking cannot go from {booking.status} to {to_status}.")
 
     booking.refresh_from_db()
 

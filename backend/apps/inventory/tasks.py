@@ -33,9 +33,9 @@ def mark_departed_flights() -> int:
         departure_utc__lt=now,
     ).update(status=FlightStatus.DEPARTED, updated_at=now)
 
-    arrived = Flight.objects.filter(
-        status=FlightStatus.DEPARTED, arrival_utc__lt=now
-    ).update(status=FlightStatus.ARRIVED, updated_at=now)
+    arrived = Flight.objects.filter(status=FlightStatus.DEPARTED, arrival_utc__lt=now).update(
+        status=FlightStatus.ARRIVED, updated_at=now
+    )
 
     return departed + arrived
 

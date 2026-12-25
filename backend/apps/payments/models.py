@@ -80,9 +80,7 @@ class Payment(PublicIdModel, TimestampedModel):
 
 
 class Refund(PublicIdModel, TimestampedModel):
-    booking = models.ForeignKey(
-        "booking.Booking", on_delete=models.PROTECT, related_name="refunds"
-    )
+    booking = models.ForeignKey("booking.Booking", on_delete=models.PROTECT, related_name="refunds")
     payment = models.ForeignKey(
         Payment, on_delete=models.PROTECT, related_name="refunds", null=True, blank=True
     )
@@ -93,11 +91,17 @@ class Refund(PublicIdModel, TimestampedModel):
     )
     reason = models.CharField(max_length=255, blank=True)
     requested_by = models.ForeignKey(
-        "accounts.User", on_delete=models.SET_NULL, null=True, blank=True,
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="refunds_requested",
     )
     approved_by = models.ForeignKey(
-        "accounts.User", on_delete=models.SET_NULL, null=True, blank=True,
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="refunds_approved",
     )
     provider_refund_id = models.CharField(max_length=128, blank=True)

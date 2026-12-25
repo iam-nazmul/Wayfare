@@ -54,18 +54,32 @@ def _booking(make_flight, make_fare, fare_family, *, days_ahead, refundable, pai
         currency="USD",
         price_breakdown={
             "tax_lines": [
-                {"code": "YQ", "amount": {"amount": "18.00", "currency": "USD"},
-                 "refundable": False},
-                {"code": "XT", "amount": {"amount": "12.50", "currency": "USD"},
-                 "refundable": False},
-                {"code": "VAT", "amount": {"amount": "10.50", "currency": "USD"},
-                 "refundable": True},
+                {
+                    "code": "YQ",
+                    "amount": {"amount": "18.00", "currency": "USD"},
+                    "refundable": False,
+                },
+                {
+                    "code": "XT",
+                    "amount": {"amount": "12.50", "currency": "USD"},
+                    "refundable": False,
+                },
+                {
+                    "code": "VAT",
+                    "amount": {"amount": "10.50", "currency": "USD"},
+                    "refundable": True,
+                },
             ]
         },
     )
     BookingSegment.objects.create(
-        booking=booking, flight=flight, sequence=0, cabin="ECONOMY", rbd="Y",
-        fare_family=fare_family, marketing_flight_number=flight.designator,
+        booking=booking,
+        flight=flight,
+        sequence=0,
+        cabin="ECONOMY",
+        rbd="Y",
+        fare_family=fare_family,
+        marketing_flight_number=flight.designator,
     )
     return booking
 
@@ -95,9 +109,7 @@ def test_the_fare_penalty_applies_inside_the_ladder(make_flight, make_fare, fare
     assert quote.refundable.amount == Decimal("128.00")
 
 
-def test_a_non_refundable_fare_returns_only_refundable_taxes(
-    make_flight, make_fare, fare_family
-):
+def test_a_non_refundable_fare_returns_only_refundable_taxes(make_flight, make_fare, fare_family):
     booking = _booking(make_flight, make_fare, fare_family, days_ahead=30, refundable=False)
 
     quote = quote_refund(booking)

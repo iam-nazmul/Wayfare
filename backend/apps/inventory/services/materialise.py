@@ -182,8 +182,13 @@ def materialise_all(days: int = 365) -> dict[str, int]:
 
     schedules = FlightSchedule.objects.filter(
         status=ScheduleStatus.ACTIVE, effective_to__gte=start
-    ).select_related("route__origin_airport", "route__destination_airport", "airline",
-                     "aircraft", "seat_map_template")
+    ).select_related(
+        "route__origin_airport",
+        "route__destination_airport",
+        "airline",
+        "aircraft",
+        "seat_map_template",
+    )
 
     for schedule in schedules:
         created, skipped = materialise_schedule(schedule, start, end)

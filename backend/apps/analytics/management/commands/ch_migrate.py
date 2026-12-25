@@ -29,8 +29,7 @@ class Command(BaseCommand):
         client.command(TRACKING_TABLE.format(db=db))
 
         applied = {
-            row[0]
-            for row in client.query(f"SELECT name FROM {db}.schema_migrations").result_rows
+            row[0] for row in client.query(f"SELECT name FROM {db}.schema_migrations").result_rows
         }
 
         files = sorted(MIGRATIONS_DIR.glob("*.sql"))
@@ -49,9 +48,7 @@ class Command(BaseCommand):
                 continue
             for statement in _statements(path.read_text()):
                 client.command(statement)
-            client.insert(
-                f"{db}.schema_migrations", [[path.name]], column_names=["name"]
-            )
+            client.insert(f"{db}.schema_migrations", [[path.name]], column_names=["name"])
 
         self.stdout.write(self.style.SUCCESS(f"applied {len(pending)} ClickHouse migration(s)"))
 

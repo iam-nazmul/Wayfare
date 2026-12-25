@@ -110,7 +110,9 @@ class Flight(PublicIdModel, TimestampedModel):
     destination_airport = models.ForeignKey(
         "catalog.Airport", on_delete=models.PROTECT, related_name="arrivals"
     )
-    aircraft = models.ForeignKey("catalog.Aircraft", on_delete=models.PROTECT, related_name="flights")
+    aircraft = models.ForeignKey(
+        "catalog.Aircraft", on_delete=models.PROTECT, related_name="flights"
+    )
     seat_map_template = models.ForeignKey(
         SeatMapTemplate, on_delete=models.PROTECT, related_name="flights"
     )
@@ -139,7 +141,8 @@ class Flight(PublicIdModel, TimestampedModel):
                 fields=["airline", "flight_number", "departure_utc"], name="uniq_flight_departure"
             ),
             models.CheckConstraint(
-                condition=Q(arrival_utc__gt=F("departure_utc")), name="flight_arrives_after_departure"
+                condition=Q(arrival_utc__gt=F("departure_utc")),
+                name="flight_arrives_after_departure",
             ),
         ]
         indexes = [
@@ -213,9 +216,7 @@ class BookingClass(TimestampedModel):
     class Meta:
         constraints = [
             models.UniqueConstraint(fields=["flight", "rbd"], name="uniq_flight_rbd"),
-            models.CheckConstraint(
-                condition=Q(sold__lte=F("authorised")), name="rbd_not_oversold"
-            ),
+            models.CheckConstraint(condition=Q(sold__lte=F("authorised")), name="rbd_not_oversold"),
             models.CheckConstraint(
                 condition=Q(sold__gte=0) & Q(held__gte=0), name="rbd_counts_non_negative"
             ),

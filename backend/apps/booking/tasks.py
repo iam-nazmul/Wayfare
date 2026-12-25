@@ -24,9 +24,7 @@ def expire_offers(batch: int = 5000) -> int:
     holding them costs storage and slows the calendar aggregate.
     """
     cutoff = timezone.now()
-    ids = list(
-        Offer.objects.filter(expires_at__lt=cutoff).values_list("id", flat=True)[:batch]
-    )
+    ids = list(Offer.objects.filter(expires_at__lt=cutoff).values_list("id", flat=True)[:batch])
     if not ids:
         return 0
 
@@ -94,9 +92,7 @@ def _release_one(pnr: str) -> int:
                 for hold in holds
             ]
         )
-        booking.holds.filter(id__in=[hold.id for hold in holds]).update(
-            released_at=timezone.now()
-        )
+        booking.holds.filter(id__in=[hold.id for hold in holds]).update(released_at=timezone.now())
 
     transition(booking, BookingStatus.EXPIRED, reason="hold expired")
     emit(

@@ -278,9 +278,7 @@ class BookingCreateView(APIView):
         booking = create_booking(
             offers,
             data["passengers"],
-            ContactDetails(
-                email=data["contact"]["email"], phone=data["contact"].get("phone", "")
-            ),
+            ContactDetails(email=data["contact"]["email"], phone=data["contact"].get("phone", "")),
             user=request.user,
         )
 
@@ -326,9 +324,7 @@ class BookingDetailView(APIView):
         if booking is None:
             raise NotFound("No booking matches those details.")
 
-        return Response(
-            BookingSerializer(booking).data, headers={"ETag": f'"{booking.version}"'}
-        )
+        return Response(BookingSerializer(booking).data, headers={"ETag": f'"{booking.version}"'})
 
 
 def _reference_date(offers: list[Offer]) -> date:
@@ -382,9 +378,7 @@ class BookingCancelView(APIView):
                 }
             )
 
-        result = cancel_booking(
-            booking, actor=request.user, reason=data.get("reason", "")
-        )
+        result = cancel_booking(booking, actor=request.user, reason=data.get("reason", ""))
 
         return Response(
             {
@@ -446,9 +440,7 @@ class BookingChangeConfirmView(APIView):
         offer = load_offer(serializer.validated_data["offer_id"])
         booking, quote = confirm_change(booking, offer, actor=request.user)
 
-        return Response(
-            {"booking": BookingSerializer(booking).data, "quote": quote.as_dict()}
-        )
+        return Response({"booking": BookingSerializer(booking).data, "quote": quote.as_dict()})
 
 
 def _owned_booking_or_404(request, pnr: str):

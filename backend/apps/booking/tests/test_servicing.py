@@ -75,8 +75,7 @@ def paid_booking(client, make_flight, make_fare, fare_family, celery_eager):
         {
             "offer_id": offer_id,
             "passengers": [
-                {"type": "ADT", "first_name": "Nazmul", "last_name": "Islam",
-                 "dob": "1990-05-14"}
+                {"type": "ADT", "first_name": "Nazmul", "last_name": "Islam", "dob": "1990-05-14"}
             ],
             "contact": {"email": "traveller@example.com"},
         },
@@ -155,9 +154,7 @@ def test_a_small_refund_is_auto_approved_and_processed(client, paid_booking, cel
     assert booking.status == BookingStatus.REFUNDED
 
 
-def test_a_large_refund_waits_for_finance(
-    client, paid_booking, celery_eager, settings
-):
+def test_a_large_refund_waits_for_finance(client, paid_booking, celery_eager, settings):
     settings.REFUND_AUTO_APPROVE_LIMIT = 1
 
     cancel(client, paid_booking)
@@ -213,9 +210,7 @@ def test_a_stranger_cannot_cancel_a_booking(client, paid_booking, traveller):
 # --- void --------------------------------------------------------------------
 
 
-def test_a_same_day_cancellation_is_a_void_with_no_penalty(
-    client, paid_booking, celery_eager
-):
+def test_a_same_day_cancellation_is_a_void_with_no_penalty(client, paid_booking, celery_eager):
     """Issued today with every coupon open: the money comes back in full."""
     response = cancel(client, paid_booking)
 
@@ -236,9 +231,7 @@ def test_a_ticket_issued_yesterday_is_not_voidable(client, paid_booking, celery_
 # --- ops refund queue --------------------------------------------------------
 
 
-def test_finance_sees_and_approves_the_queue(
-    client, paid_booking, celery_eager, finance, settings
-):
+def test_finance_sees_and_approves_the_queue(client, paid_booking, celery_eager, finance, settings):
     settings.REFUND_AUTO_APPROVE_LIMIT = 1
     cancel(client, paid_booking)
     refund = Refund.objects.get()
@@ -479,8 +472,7 @@ def test_an_unticketed_booking_cannot_be_exchanged(
         {
             "offer_id": offer_id,
             "passengers": [
-                {"type": "ADT", "first_name": "Held", "last_name": "Islam",
-                 "dob": "1990-05-14"}
+                {"type": "ADT", "first_name": "Held", "last_name": "Islam", "dob": "1990-05-14"}
             ],
             "contact": {"email": "held@example.com"},
         },
@@ -523,9 +515,7 @@ def test_an_abandoned_change_leaves_the_original_journey_intact(
     assert Ticket.objects.get().status == TicketStatus.ISSUED
 
 
-def test_the_ledger_reconciles_after_an_exchange(
-    client, paid_booking, new_offer, celery_eager
-):
+def test_the_ledger_reconciles_after_an_exchange(client, paid_booking, new_offer, celery_eager):
     """M5 acceptance: the running balance nets to zero once the delta is paid."""
     offer_id, _ = new_offer
     change_confirm(client, paid_booking, offer_id)

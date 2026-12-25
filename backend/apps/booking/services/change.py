@@ -139,8 +139,13 @@ def confirm_change(booking: Booking, offer: Offer, *, actor=None) -> tuple[Booki
     booking.price_breakdown = offer.price_breakdown
     booking.save(
         update_fields=[
-            "total_amount", "base_amount", "tax_amount", "fee_amount",
-            "price_breakdown", "hold_expires_at", "updated_at",
+            "total_amount",
+            "base_amount",
+            "tax_amount",
+            "fee_amount",
+            "price_breakdown",
+            "hold_expires_at",
+            "updated_at",
         ]
     )
 
@@ -178,9 +183,7 @@ def confirm_change(booking: Booking, offer: Offer, *, actor=None) -> tuple[Booki
     return booking, quote
 
 
-def _add_segments(
-    booking: Booking, offer: Offer, segments: list[dict], *, after: int
-) -> None:
+def _add_segments(booking: Booking, offer: Offer, segments: list[dict], *, after: int) -> None:
     """Add the proposed segments alongside the current ones.
 
     They sit at `HELD` until the exchange is ticketed; the old ones stay `CONFIRMED` so the
@@ -265,9 +268,7 @@ def abandon_change(booking: Booking) -> None:
                 for hold in holds
             ]
         )
-        booking.holds.filter(id__in=[hold.id for hold in holds]).update(
-            released_at=timezone.now()
-        )
+        booking.holds.filter(id__in=[hold.id for hold in holds]).update(released_at=timezone.now())
 
     booking.segments.filter(status=SegmentStatus.HELD).delete()
 

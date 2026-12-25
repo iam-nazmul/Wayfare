@@ -11,8 +11,6 @@ from apps.inventory.models import (
     BookingClass,
     CabinConfig,
     Flight,
-    FlightSchedule,
-    Route,
     SeatMapTemplate,
 )
 from apps.pricing.constants import FareTier, PassengerType
@@ -37,8 +35,8 @@ def celery_eager(monkeypatch):
     """
     from config.celery import app
 
-    monkeypatch.setattr(app.conf, "task_always_eager", True)
-    monkeypatch.setattr(app.conf, "task_eager_propagates", True)
+    monkeypatch.setitem(app.conf, "task_always_eager", True)
+    monkeypatch.setitem(app.conf, "task_eager_propagates", True)
     monkeypatch.setattr(
         "django.db.transaction.on_commit", lambda func, using=None, robust=False: func()
     )
@@ -67,8 +65,13 @@ def airports(countries):
     ]:
         city = City.objects.create(name=city_name, country=countries[country], timezone=tz)
         made[code] = Airport.objects.create(
-            iata_code=code, name=name, city=city, country=countries[country],
-            timezone=tz, latitude=lat, longitude=lon,
+            iata_code=code,
+            name=name,
+            city=city,
+            country=countries[country],
+            timezone=tz,
+            latitude=lat,
+            longitude=lon,
         )
     return made
 
@@ -77,8 +80,11 @@ def airports(countries):
 def airline(countries):
     Currency.objects.get_or_create(code="USD", defaults={"name": "US Dollar"})
     return Airline.objects.create(
-        iata_code="WF", icao_code="WYF", name="Wayfare Airways",
-        country=countries["BD"], ticketing_prefix="176",
+        iata_code="WF",
+        icao_code="WYF",
+        name="Wayfare Airways",
+        country=countries["BD"],
+        ticketing_prefix="176",
     )
 
 
@@ -96,8 +102,13 @@ def seat_map(aircraft):
         aircraft=aircraft,
         layout={
             "cabins": [
-                {"cabin": "ECONOMY", "rows": [10, 12], "columns": "ABC DEF",
-                 "exit_rows": [11], "seat_fee": 10}
+                {
+                    "cabin": "ECONOMY",
+                    "rows": [10, 12],
+                    "columns": "ABC DEF",
+                    "exit_rows": [11],
+                    "seat_fee": 10,
+                }
             ]
         },
     )
@@ -108,8 +119,16 @@ def make_flight(airline, airports, aircraft, seat_map):
     """Build a dated flight with cabin capacity and a single RBD bucket."""
 
     def _make(
-        origin="DAC", destination="DXB", *, days_ahead=7, capacity=2, rbd="Y",
-        authorised=None, cabin=Cabin.ECONOMY, depart_hour=2, duration_minutes=315,
+        origin="DAC",
+        destination="DXB",
+        *,
+        days_ahead=7,
+        capacity=2,
+        rbd="Y",
+        authorised=None,
+        cabin=Cabin.ECONOMY,
+        depart_hour=2,
+        duration_minutes=315,
         flight_number="101",
     ):
         departure_local = datetime.combine(
@@ -131,12 +150,13 @@ def make_flight(airline, airports, aircraft, seat_map):
             arrival_local=departure_local + timedelta(minutes=duration_minutes),
             duration_minutes=duration_minutes,
         )
-        cabin_config = CabinConfig.objects.create(
-            flight=flight, cabin=cabin, capacity=capacity
-        )
+        cabin_config = CabinConfig.objects.create(flight=flight, cabin=cabin, capacity=capacity)
         BookingClass.objects.create(
-            flight=flight, cabin_config=cabin_config, rbd=rbd,
-            authorised=capacity if authorised is None else authorised, sort_order=0,
+            flight=flight,
+            cabin_config=cabin_config,
+            rbd=rbd,
+            authorised=capacity if authorised is None else authorised,
+            sort_order=0,
         )
         return flight
 
@@ -146,17 +166,29 @@ def make_flight(airline, airports, aircraft, seat_map):
 @pytest.fixture
 def fare_family(airline):
     return FareFamily.objects.create(
-        airline=airline, code="ECOSTD", name="Economy Standard",
-        cabin=Cabin.ECONOMY, tier=FareTier.STANDARD, changeable=True, refundable=False,
+        airline=airline,
+        code="ECOSTD",
+        name="Economy Standard",
+        cabin=Cabin.ECONOMY,
+        tier=FareTier.STANDARD,
+        changeable=True,
+        refundable=False,
     )
 
 
 @pytest.fixture
 def make_fare(airline, airports, fare_family):
     def _make(
-        origin="DAC", destination="DXB", *, rbd="Y", amount="200.00",
-        passenger_type=PassengerType.ADULT, advance_purchase_days=0,
-        min_stay_days=None, max_stay_days=None, cabin=Cabin.ECONOMY,
+        origin="DAC",
+        destination="DXB",
+        *,
+        rbd="Y",
+        amount="200.00",
+        passenger_type=PassengerType.ADULT,
+        advance_purchase_days=0,
+        min_stay_days=None,
+        max_stay_days=None,
+        cabin=Cabin.ECONOMY,
     ):
         return Fare.objects.create(
             airline=airline,

@@ -68,9 +68,7 @@ def request_refund(booking, quote: RefundQuote, *, actor=None, reason: str = "")
                 "amount": {"amount": str(refund.amount), "currency": refund.currency},
             },
         )
-        logger.info(
-            "refund_queued", extra={"pnr": booking.pnr, "amount": str(refund.amount)}
-        )
+        logger.info("refund_queued", extra={"pnr": booking.pnr, "amount": str(refund.amount)})
 
     refund.refresh_from_db()
     return refund

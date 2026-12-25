@@ -35,7 +35,7 @@ def test_mixing_currencies_is_refused():
         Money(Decimal("10"), "USD") + Money(Decimal("10"), "EUR")
 
     with pytest.raises(CurrencyMismatch):
-        Money(Decimal("10"), "USD") < Money(Decimal("10"), "EUR")
+        _ = Money(Decimal("10"), "USD") < Money(Decimal("10"), "EUR")
 
 
 def test_minor_units_round_trip():

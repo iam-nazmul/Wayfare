@@ -37,9 +37,7 @@ class PassengersSerializer(serializers.Serializer):
         adults = attrs.get("adults", 1)
         infants = attrs.get("infants", 0)
         if infants > adults:
-            raise serializers.ValidationError(
-                {"infants": "Each infant must travel with an adult."}
-            )
+            raise serializers.ValidationError({"infants": "Each infant must travel with an adult."})
         if adults + attrs.get("children", 0) > 9:
             raise serializers.ValidationError(
                 {"adults": "A single booking may carry at most 9 seated passengers."}
@@ -77,8 +75,13 @@ class OfferSerializer(serializers.ModelSerializer):
     class Meta:
         model = Offer
         fields = [
-            "offer_id", "itinerary", "price_breakdown", "total", "currency",
-            "seats_remaining", "expires_at",
+            "offer_id",
+            "itinerary",
+            "price_breakdown",
+            "total",
+            "currency",
+            "seats_remaining",
+            "expires_at",
         ]
         read_only_fields = fields
 
@@ -108,8 +111,17 @@ class SearchQuerySerializer(serializers.ModelSerializer):
     class Meta:
         model = SearchQuery
         fields = [
-            "search_id", "origin", "destination", "depart_date", "return_date",
-            "trip_type", "cabin", "currency", "results_count", "cache_hit", "latency_ms",
+            "search_id",
+            "origin",
+            "destination",
+            "depart_date",
+            "return_date",
+            "trip_type",
+            "cabin",
+            "currency",
+            "results_count",
+            "cache_hit",
+            "latency_ms",
         ]
         read_only_fields = fields
 
@@ -131,9 +143,7 @@ class PassengerInputSerializer(serializers.Serializer):
     )
     doc_number = serializers.CharField(max_length=64, required=False, allow_blank=True)
     doc_expiry = serializers.DateField(required=False, allow_null=True)
-    frequent_flyer_number = serializers.CharField(
-        max_length=32, required=False, allow_blank=True
-    )
+    frequent_flyer_number = serializers.CharField(max_length=32, required=False, allow_blank=True)
 
 
 class ContactSerializer(serializers.Serializer):
@@ -182,9 +192,7 @@ class BookingCreateSerializer(serializers.Serializer):
         if counts[PassengerType.ADULT] == 0:
             raise serializers.ValidationError("Every booking needs at least one adult.")
         if counts[PassengerType.INFANT] > counts[PassengerType.ADULT]:
-            raise serializers.ValidationError(
-                "Each infant must travel with its own adult."
-            )
+            raise serializers.ValidationError("Each infant must travel with its own adult.")
         if counts[PassengerType.ADULT] + counts[PassengerType.CHILD] > 9:
             raise serializers.ValidationError(
                 "A single booking may carry at most 9 seated passengers."
@@ -220,16 +228,25 @@ class BookingSegmentSerializer(serializers.ModelSerializer):
     arrival_utc = serializers.DateTimeField(source="flight.arrival_utc", read_only=True)
     departure_local = serializers.DateTimeField(source="flight.departure_local", read_only=True)
     arrival_local = serializers.DateTimeField(source="flight.arrival_local", read_only=True)
-    duration_minutes = serializers.IntegerField(
-        source="flight.duration_minutes", read_only=True
-    )
+    duration_minutes = serializers.IntegerField(source="flight.duration_minutes", read_only=True)
 
     class Meta:
         model = BookingSegment
         fields = [
-            "sequence", "flight_public_id", "designator", "origin", "destination",
-            "departure_utc", "arrival_utc", "departure_local", "arrival_local",
-            "duration_minutes", "cabin", "rbd", "fare_basis", "status",
+            "sequence",
+            "flight_public_id",
+            "designator",
+            "origin",
+            "destination",
+            "departure_utc",
+            "arrival_utc",
+            "departure_local",
+            "arrival_local",
+            "duration_minutes",
+            "cabin",
+            "rbd",
+            "fare_basis",
+            "status",
             "baggage_allowance",
         ]
         read_only_fields = fields
@@ -239,8 +256,17 @@ class PassengerSerializer(serializers.ModelSerializer):
     class Meta:
         model = Passenger
         fields = [
-            "id", "type", "first_name", "last_name", "dob", "gender", "nationality",
-            "doc_type", "doc_number", "doc_expiry", "frequent_flyer_number",
+            "id",
+            "type",
+            "first_name",
+            "last_name",
+            "dob",
+            "gender",
+            "nationality",
+            "doc_type",
+            "doc_number",
+            "doc_expiry",
+            "frequent_flyer_number",
         ]
         read_only_fields = fields
 
@@ -258,10 +284,23 @@ class BookingSerializer(serializers.ModelSerializer):
     class Meta:
         model = Booking
         fields = [
-            "pnr", "public_id", "status", "trip_type", "currency",
-            "base", "taxes", "fees", "discount", "total", "balance_due",
-            "contact_email", "contact_phone", "hold_expires_at", "booked_at",
-            "segments", "passengers",
+            "pnr",
+            "public_id",
+            "status",
+            "trip_type",
+            "currency",
+            "base",
+            "taxes",
+            "fees",
+            "discount",
+            "total",
+            "balance_due",
+            "contact_email",
+            "contact_phone",
+            "hold_expires_at",
+            "booked_at",
+            "segments",
+            "passengers",
         ]
         read_only_fields = fields
 
@@ -326,17 +365,23 @@ class BookingSummarySerializer(serializers.ModelSerializer):
     class Meta:
         model = Booking
         fields = [
-            "pnr", "status", "trip_type", "origin", "destination", "departure_local",
-            "passenger_count", "total", "booked_at", "hold_expires_at",
+            "pnr",
+            "status",
+            "trip_type",
+            "origin",
+            "destination",
+            "departure_local",
+            "passenger_count",
+            "total",
+            "booked_at",
+            "hold_expires_at",
         ]
         read_only_fields = fields
 
     def _segments(self, booking: Booking) -> list:
         # Cancelled segments stay on the booking after an exchange; the live journey is what
         # the traveller recognises.
-        live = [
-            segment for segment in booking.segments.all() if segment.status != "CANCELLED"
-        ]
+        live = [segment for segment in booking.segments.all() if segment.status != "CANCELLED"]
         return live or list(booking.segments.all())
 
     def get_origin(self, booking: Booking) -> str:

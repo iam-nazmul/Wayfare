@@ -39,7 +39,9 @@ def ping() -> bool:
 
 
 def insert_rows(
-    table: str, rows: Sequence[Sequence[Any]], column_names: list[str],
+    table: str,
+    rows: Sequence[Sequence[Any]],
+    column_names: list[str],
     column_types: list[str] | None = None,
 ) -> int:
     """Batch insert. ``column_types`` skips the server DESCRIBE round-trip on hot paths."""

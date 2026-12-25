@@ -55,24 +55,52 @@ class TestFareRules:
         make_fare(rbd="Y", min_stay_days=6)
         departure = flight.departure_utc.date()
 
-        assert find_fare(
-            flight, "ECONOMY", "Y", departure=departure, return_date=departure + timedelta(days=6)
-        ) is not None
-        assert find_fare(
-            flight, "ECONOMY", "Y", departure=departure, return_date=departure + timedelta(days=3)
-        ) is None
+        assert (
+            find_fare(
+                flight,
+                "ECONOMY",
+                "Y",
+                departure=departure,
+                return_date=departure + timedelta(days=6),
+            )
+            is not None
+        )
+        assert (
+            find_fare(
+                flight,
+                "ECONOMY",
+                "Y",
+                departure=departure,
+                return_date=departure + timedelta(days=3),
+            )
+            is None
+        )
 
     def test_maximum_stay_gate(self, make_flight, make_fare):
         flight = make_flight(days_ahead=7)
         make_fare(rbd="Y", max_stay_days=10)
         departure = flight.departure_utc.date()
 
-        assert find_fare(
-            flight, "ECONOMY", "Y", departure=departure, return_date=departure + timedelta(days=9)
-        ) is not None
-        assert find_fare(
-            flight, "ECONOMY", "Y", departure=departure, return_date=departure + timedelta(days=30)
-        ) is None
+        assert (
+            find_fare(
+                flight,
+                "ECONOMY",
+                "Y",
+                departure=departure,
+                return_date=departure + timedelta(days=9),
+            )
+            is not None
+        )
+        assert (
+            find_fare(
+                flight,
+                "ECONOMY",
+                "Y",
+                departure=departure,
+                return_date=departure + timedelta(days=30),
+            )
+            is None
+        )
 
     def test_typed_child_fare_beats_a_discounted_adult_fare(self, make_flight, make_fare):
         flight = make_flight()
@@ -80,7 +108,10 @@ class TestFareRules:
         make_fare(rbd="Y", amount="120.00", passenger_type=PassengerType.CHILD)
 
         fare = find_fare(
-            flight, "ECONOMY", "Y", departure=flight.departure_utc.date(),
+            flight,
+            "ECONOMY",
+            "Y",
+            departure=flight.departure_utc.date(),
             passenger_type=PassengerType.CHILD,
         )
         assert fare.base_amount == Decimal("120.00")
@@ -101,9 +132,7 @@ class TestQuote:
         flight = make_flight()
         make_fare(rbd="Y", amount="200.00")
 
-        breakdown = quote_itinerary(
-            [(flight, "ECONOMY", "Y")], PassengerCount(adults=1, infants=1)
-        )
+        breakdown = quote_itinerary([(flight, "ECONOMY", "Y")], PassengerCount(adults=1, infants=1))
         assert breakdown.base_amount.amount == Decimal("220.00")
 
     def test_missing_fare_raises(self, make_flight):
@@ -115,27 +144,37 @@ class TestQuote:
         flight = make_flight()
         make_fare(rbd="Y", amount="100.00")
         TaxRule.objects.create(
-            code="YQ", name="Surcharge", applies_to=TaxScope.SEGMENT,
-            calc_type=CalcType.FIXED, value=Decimal("10.00"),
+            code="YQ",
+            name="Surcharge",
+            applies_to=TaxScope.SEGMENT,
+            calc_type=CalcType.FIXED,
+            value=Decimal("10.00"),
         )
         FeeRule.objects.create(
-            code="OB", name="Booking fee", scope="BOOKING",
-            calc_type=CalcType.FIXED, value=Decimal("5.00"),
+            code="OB",
+            name="Booking fee",
+            scope="BOOKING",
+            calc_type=CalcType.FIXED,
+            value=Decimal("5.00"),
         )
 
         breakdown = quote_itinerary([(flight, "ECONOMY", "Y")], PassengerCount(adults=2))
 
         assert breakdown.base_amount.amount == Decimal("200.00")
-        assert breakdown.tax_amount.amount == Decimal("20.00")   # per segment, per passenger
-        assert breakdown.fee_amount.amount == Decimal("5.00")    # once per booking
+        assert breakdown.tax_amount.amount == Decimal("20.00")  # per segment, per passenger
+        assert breakdown.fee_amount.amount == Decimal("5.00")  # once per booking
         assert breakdown.total.amount == Decimal("225.00")
 
     def test_percent_tax_is_calculated_on_the_base(self, make_flight, make_fare):
         flight = make_flight()
         make_fare(rbd="Y", amount="100.00")
         TaxRule.objects.create(
-            code="VAT", name="VAT", applies_to=TaxScope.ITINERARY,
-            calc_type=CalcType.PERCENT, value=Decimal("5.00"), is_refundable=True,
+            code="VAT",
+            name="VAT",
+            applies_to=TaxScope.ITINERARY,
+            calc_type=CalcType.PERCENT,
+            value=Decimal("5.00"),
+            is_refundable=True,
         )
 
         breakdown = quote_itinerary([(flight, "ECONOMY", "Y")], PassengerCount(adults=1))

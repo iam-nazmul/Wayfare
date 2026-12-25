@@ -42,8 +42,7 @@ def _book(client, flight, *, last_name="Islam") -> str:
         {
             "offer_id": offer_id,
             "passengers": [
-                {"type": "ADT", "first_name": "Nazmul", "last_name": last_name,
-                 "dob": "1990-05-14"}
+                {"type": "ADT", "first_name": "Nazmul", "last_name": last_name, "dob": "1990-05-14"}
             ],
             "contact": {"email": "traveller@example.com"},
         },
@@ -104,9 +103,7 @@ def test_the_newest_booking_comes_first(client, make_flight, make_fare, travelle
     client.force_authenticate(traveller)
 
     first = _book(client, make_flight(days_ahead=20, capacity=10, rbd="Y"))
-    second = _book(
-        client, make_flight(days_ahead=25, capacity=10, rbd="Y", flight_number="102")
-    )
+    second = _book(client, make_flight(days_ahead=25, capacity=10, rbd="Y", flight_number="102"))
 
     rows = client.get(reverse("v1:my-bookings")).data["results"]
     assert [row["pnr"] for row in rows] == [second, first]

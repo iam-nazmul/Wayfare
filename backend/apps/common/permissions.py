@@ -27,7 +27,7 @@ class OpsPermission(HasRole):
 
 
 class OpsReadOnlyOrRole(OpsPermission):
-    """See ``OpsPermission.has_permission``; safe methods need any ops role, writes need ``write_roles``."""
+    """See ``OpsPermission.has_permission``; reads need any ops role, writes ``write_roles``."""
 
     write_roles: frozenset[str] = frozenset({RoleCode.OPS_AGENT, RoleCode.SUPERADMIN})
 

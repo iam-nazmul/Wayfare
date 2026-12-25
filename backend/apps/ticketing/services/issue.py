@@ -106,9 +106,9 @@ def _split(booking: Booking, passengers: list) -> dict[int, tuple[Decimal, Decim
     """
     seated = [p for p in passengers if p.type != PassengerType.INFANT] or passengers
     fare_each = (Decimal(booking.base_amount) / len(seated)).quantize(Decimal("0.01"))
-    tax_each = (
-        (Decimal(booking.tax_amount) + Decimal(booking.fee_amount)) / len(seated)
-    ).quantize(Decimal("0.01"))
+    tax_each = ((Decimal(booking.tax_amount) + Decimal(booking.fee_amount)) / len(seated)).quantize(
+        Decimal("0.01")
+    )
 
     shares: dict[int, tuple[Decimal, Decimal]] = {}
     fare_left = Decimal(booking.base_amount)

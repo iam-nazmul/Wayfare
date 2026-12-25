@@ -18,13 +18,13 @@ def readyz(_request: HttpRequest) -> JsonResponse:
         with connection.cursor() as cursor:
             cursor.execute("SELECT 1")
         checks["postgres"] = "ok"
-    except Exception as exc:  # noqa: BLE001 — report, never raise, from a probe
+    except Exception as exc:
         checks["postgres"] = f"error: {exc}"
 
     try:
         lock_client().ping()
         checks["redis"] = "ok"
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         checks["redis"] = f"error: {exc}"
 
     try:
@@ -32,12 +32,14 @@ def readyz(_request: HttpRequest) -> JsonResponse:
 
         ch_ping()
         checks["clickhouse"] = "ok"
-    except Exception as exc:  # noqa: BLE001
+    except Exception as exc:
         checks["clickhouse"] = f"error: {exc}"
 
     healthy = all(value == "ok" for value in checks.values())
-    return JsonResponse({"status": "ok" if healthy else "degraded", "checks": checks},
-                        status=200 if healthy else 503)
+    return JsonResponse(
+        {"status": "ok" if healthy else "degraded", "checks": checks},
+        status=200 if healthy else 503,
+    )
 
 
 def version(_request: HttpRequest) -> JsonResponse:

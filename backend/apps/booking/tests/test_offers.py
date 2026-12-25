@@ -13,7 +13,8 @@ pytestmark = pytest.mark.django_db
 @pytest.fixture
 def search_query(db):
     return SearchQuery.objects.create(
-        origin="DAC", destination="DXB",
+        origin="DAC",
+        destination="DXB",
         depart_date=timezone.now().date() + timedelta(days=7),
         trip_type="ONE_WAY",
     )
@@ -69,9 +70,7 @@ def test_tampered_itinerary_is_rejected(offer):
 
 
 def test_expired_offer_is_rejected(offer):
-    Offer.objects.filter(pk=offer.pk).update(
-        expires_at=timezone.now() - timedelta(seconds=1)
-    )
+    Offer.objects.filter(pk=offer.pk).update(expires_at=timezone.now() - timedelta(seconds=1))
     with pytest.raises(OfferExpired):
         load_offer(offer.offer_id)
 

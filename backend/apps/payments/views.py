@@ -68,9 +68,7 @@ class PaymentIntentCreateView(APIView):
         intent = create_payment_intent(
             booking, idempotency_key=request.META.get("HTTP_IDEMPOTENCY_KEY", "")
         )
-        return Response(
-            PaymentIntentSerializer(intent).data, status=status.HTTP_201_CREATED
-        )
+        return Response(PaymentIntentSerializer(intent).data, status=status.HTTP_201_CREATED)
 
 
 @extend_schema(
@@ -84,9 +82,7 @@ class PaymentIntentDetailView(APIView):
     permission_classes = [AllowAny]
 
     def get(self, request, pnr, intent_id):
-        intent = intent_for(
-            request.user, pnr, intent_id, request.query_params.get("last_name", "")
-        )
+        intent = intent_for(request.user, pnr, intent_id, request.query_params.get("last_name", ""))
         if intent is None:
             raise NotFound("No payment intent matches those details.")
         return Response(PaymentIntentSerializer(intent).data)
@@ -129,9 +125,7 @@ class SandboxConfirmView(APIView):
         if settings.PAYMENT_PROVIDER != "sandbox":
             raise NotFound("Not available for this payment provider.")
 
-        intent = intent_for(
-            request.user, pnr, intent_id, request.data.get("last_name", "")
-        )
+        intent = intent_for(request.user, pnr, intent_id, request.data.get("last_name", ""))
         if intent is None:
             raise NotFound("No payment intent matches those details.")
 
@@ -150,9 +144,7 @@ class SandboxConfirmView(APIView):
             intent.status = IntentStatus.REQUIRES_ACTION
             intent.three_ds_status = ThreeDsStatus.REQUIRED
             intent.save(update_fields=["status", "three_ds_status", "updated_at"])
-            return Response(
-                PaymentIntentSerializer(intent).data, status=status.HTTP_202_ACCEPTED
-            )
+            return Response(PaymentIntentSerializer(intent).data, status=status.HTTP_202_ACCEPTED)
 
         charge = provider.confirm(intent.provider_intent_id, card_number)
         del card_number  # nothing below this line may see it

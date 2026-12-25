@@ -63,9 +63,7 @@ def create_booking(
     if len(currencies) > 1:
         raise InventoryUnavailable("Every slice of a journey must be priced in one currency.")
 
-    segments = [
-        segment for offer in offers for segment in offer.itinerary.get("segments", [])
-    ]
+    segments = [segment for offer in offers for segment in offer.itinerary.get("segments", [])]
     if not segments:
         raise InventoryUnavailable("That offer has no flights on it.")
 
@@ -214,6 +212,7 @@ def _create_passengers(booking: Booking, passengers: list[dict]) -> None:
 
     The serializer has already guaranteed infants ≤ adults, so pairing by position is enough.
     """
+
     def build(entry: dict, adult: Passenger | None = None) -> Passenger:
         return Passenger.objects.create(
             booking=booking,
@@ -230,9 +229,7 @@ def _create_passengers(booking: Booking, passengers: list[dict]) -> None:
             associated_adult=adult,
         )
 
-    adults = [
-        build(entry) for entry in passengers if entry["type"] == PassengerType.ADULT
-    ]
+    adults = [build(entry) for entry in passengers if entry["type"] == PassengerType.ADULT]
     for entry in passengers:
         if entry["type"] == PassengerType.CHILD:
             build(entry)

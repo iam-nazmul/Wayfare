@@ -25,11 +25,15 @@ class BookingClassInline(admin.TabularInline):
 
 @admin.register(Flight)
 class FlightAdmin(admin.ModelAdmin):
-    list_display = ("designator", "origin_airport", "destination_airport",
-                    "departure_utc", "status")
+    list_display = (
+        "designator",
+        "origin_airport",
+        "destination_airport",
+        "departure_utc",
+        "status",
+    )
     list_filter = ("status", "airline")
-    search_fields = ("flight_number", "origin_airport__iata_code",
-                     "destination_airport__iata_code")
+    search_fields = ("flight_number", "origin_airport__iata_code", "destination_airport__iata_code")
     date_hierarchy = "departure_utc"
     inlines = [CabinConfigInline, BookingClassInline]
     readonly_fields = ("public_id", "version")
@@ -37,8 +41,15 @@ class FlightAdmin(admin.ModelAdmin):
 
 @admin.register(FlightSchedule)
 class FlightScheduleAdmin(admin.ModelAdmin):
-    list_display = ("airline", "flight_number", "route", "dep_time_local",
-                    "effective_from", "effective_to", "status")
+    list_display = (
+        "airline",
+        "flight_number",
+        "route",
+        "dep_time_local",
+        "effective_from",
+        "effective_to",
+        "status",
+    )
     list_filter = ("status", "airline")
 
 

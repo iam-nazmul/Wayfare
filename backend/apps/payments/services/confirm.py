@@ -109,9 +109,7 @@ def _settle_holds(booking: Booking) -> int:
 
     confirm_seats(
         [
-            SeatRequest(
-                flight_id=hold.flight_id, cabin=hold.cabin, rbd=hold.rbd, seats=hold.seats
-            )
+            SeatRequest(flight_id=hold.flight_id, cabin=hold.cabin, rbd=hold.rbd, seats=hold.seats)
             for hold in holds
         ]
     )

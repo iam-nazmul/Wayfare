@@ -41,9 +41,11 @@ def handle_payment_succeeded(event_id: int) -> str:
     if event is None or event.processed_at is not None:
         return "skipped"
 
-    intent = PaymentIntent.objects.filter(
-        provider_intent_id=event.payload.get("intent_id", "")
-    ).select_related("booking").first()
+    intent = (
+        PaymentIntent.objects.filter(provider_intent_id=event.payload.get("intent_id", ""))
+        .select_related("booking")
+        .first()
+    )
 
     if intent is None:
         _mark(event, error="No intent matches this event.")

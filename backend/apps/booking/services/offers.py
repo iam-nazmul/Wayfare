@@ -21,9 +21,7 @@ def sign(payload: dict) -> str:
     Search is stateless and cacheable, so the offer travels through the client. The signature is
     what stops the client editing the price before booking it.
     """
-    return hmac.new(
-        settings.SECRET_KEY.encode(), _canonical(payload), hashlib.sha256
-    ).hexdigest()
+    return hmac.new(settings.SECRET_KEY.encode(), _canonical(payload), hashlib.sha256).hexdigest()
 
 
 def verify(offer: Offer) -> bool:

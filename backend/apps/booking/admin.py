@@ -12,8 +12,16 @@ from .models import (
 
 @admin.register(SearchQuery)
 class SearchQueryAdmin(admin.ModelAdmin):
-    list_display = ("origin", "destination", "depart_date", "cabin",
-                    "results_count", "cache_hit", "latency_ms", "created_at")
+    list_display = (
+        "origin",
+        "destination",
+        "depart_date",
+        "cabin",
+        "results_count",
+        "cache_hit",
+        "latency_ms",
+        "created_at",
+    )
     list_filter = ("cabin", "trip_type", "cache_hit")
     search_fields = ("origin", "destination")
     date_hierarchy = "created_at"
@@ -38,8 +46,15 @@ class PassengerInline(admin.TabularInline):
 
 @admin.register(Booking)
 class BookingAdmin(admin.ModelAdmin):
-    list_display = ("pnr", "status", "total_amount", "currency", "contact_email",
-                    "hold_expires_at", "created_at")
+    list_display = (
+        "pnr",
+        "status",
+        "total_amount",
+        "currency",
+        "contact_email",
+        "hold_expires_at",
+        "created_at",
+    )
     list_filter = ("status", "trip_type", "source_channel")
     search_fields = ("pnr", "contact_email")
     date_hierarchy = "created_at"

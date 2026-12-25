@@ -31,9 +31,9 @@ def open_classes(flight_id: int, cabin: str, seats: int) -> list[Availability]:
     path re-checks the same numbers under ``select_for_update``.
     """
     cabin_config = (
-        CabinConfig.objects.filter(flight_id=flight_id, cabin=cabin).only(
-            "capacity", "seats_sold", "seats_held", "oversell_allowance"
-        ).first()
+        CabinConfig.objects.filter(flight_id=flight_id, cabin=cabin)
+        .only("capacity", "seats_sold", "seats_held", "oversell_allowance")
+        .first()
     )
     if cabin_config is None or cabin_config.seats_available < seats:
         return []

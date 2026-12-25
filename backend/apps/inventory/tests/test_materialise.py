@@ -32,9 +32,7 @@ def make_schedule(airline, airports, aircraft, seat_map, **overrides):
     return FlightSchedule.objects.create(**defaults)
 
 
-def test_materialise_creates_flights_inventory_and_seats(
-    airline, airports, aircraft, seat_map
-):
+def test_materialise_creates_flights_inventory_and_seats(airline, airports, aircraft, seat_map):
     schedule = make_schedule(airline, airports, aircraft, seat_map)
     start = date.today() + timedelta(days=1)
     created, skipped = materialise_schedule(schedule, start, start + timedelta(days=2))
@@ -47,9 +45,7 @@ def test_materialise_creates_flights_inventory_and_seats(
     assert Seat.objects.filter(flight=flight).count() == 18  # rows 10-12 x 6 columns
 
 
-def test_local_wall_clock_is_preserved_and_utc_is_offset(
-    airline, airports, aircraft, seat_map
-):
+def test_local_wall_clock_is_preserved_and_utc_is_offset(airline, airports, aircraft, seat_map):
     """DAC is UTC+6, so an 02:30 local departure is 20:30 UTC the previous day."""
     schedule = make_schedule(airline, airports, aircraft, seat_map)
     start = date.today() + timedelta(days=1)
@@ -64,8 +60,13 @@ def test_local_wall_clock_is_preserved_and_utc_is_offset(
 def test_overnight_flight_needs_the_day_offset(airline, airports, aircraft, seat_map):
     """Without arrival_day_offset the arrival precedes departure, so the date is skipped."""
     schedule = make_schedule(
-        airline, airports, aircraft, seat_map,
-        dep_time_local=time(23, 30), arr_time_local=time(6, 30), arrival_day_offset=0,
+        airline,
+        airports,
+        aircraft,
+        seat_map,
+        dep_time_local=time(23, 30),
+        arr_time_local=time(6, 30),
+        arrival_day_offset=0,
     )
     start = date.today() + timedelta(days=1)
     created, skipped = materialise_schedule(schedule, start, start)
@@ -76,8 +77,13 @@ def test_overnight_flight_needs_the_day_offset(airline, airports, aircraft, seat
 
 def test_overnight_flight_with_day_offset_is_created(airline, airports, aircraft, seat_map):
     schedule = make_schedule(
-        airline, airports, aircraft, seat_map,
-        dep_time_local=time(23, 30), arr_time_local=time(6, 30), arrival_day_offset=1,
+        airline,
+        airports,
+        aircraft,
+        seat_map,
+        dep_time_local=time(23, 30),
+        arr_time_local=time(6, 30),
+        arrival_day_offset=1,
     )
     start = date.today() + timedelta(days=1)
     created, _ = materialise_schedule(schedule, start, start)
@@ -86,14 +92,14 @@ def test_overnight_flight_with_day_offset_is_created(airline, airports, aircraft
     assert Flight.objects.get().duration_minutes > 0
 
 
-def test_rerunning_materialisation_skips_existing_dates(
-    airline, airports, aircraft, seat_map
-):
+def test_rerunning_materialisation_skips_existing_dates(airline, airports, aircraft, seat_map):
     schedule = make_schedule(airline, airports, aircraft, seat_map)
     start = date.today() + timedelta(days=1)
 
     first_created, _ = materialise_schedule(schedule, start, start + timedelta(days=1))
-    second_created, second_skipped = materialise_schedule(schedule, start, start + timedelta(days=1))
+    second_created, second_skipped = materialise_schedule(
+        schedule, start, start + timedelta(days=1)
+    )
 
     assert first_created == 2
     assert (second_created, second_skipped) == (0, 2)

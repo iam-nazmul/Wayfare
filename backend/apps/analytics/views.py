@@ -50,9 +50,15 @@ class CollectView(APIView):
         device = device_type(request.headers.get("User-Agent", ""))
 
         for event in serializer.validated_data["events"]:
-            push("clickstream", {**event, "user_id": user_id,
-                                 "device_type": device,
-                                 "ip_country": request.headers.get("CF-IPCountry", "")})
+            push(
+                "clickstream",
+                {
+                    **event,
+                    "user_id": user_id,
+                    "device_type": device,
+                    "ip_country": request.headers.get("CF-IPCountry", ""),
+                },
+            )
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 

@@ -12,8 +12,14 @@ class PaymentIntentSerializer(serializers.ModelSerializer):
     class Meta:
         model = PaymentIntent
         fields = [
-            "intent_id", "provider", "provider_intent_id", "amount", "status",
-            "client_secret", "three_ds_status", "expires_at",
+            "intent_id",
+            "provider",
+            "provider_intent_id",
+            "amount",
+            "status",
+            "client_secret",
+            "three_ds_status",
+            "expires_at",
         ]
         read_only_fields = fields
 
@@ -25,8 +31,16 @@ class PaymentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Payment
         fields = [
-            "payment_id", "method", "provider", "amount", "status",
-            "card_brand", "card_last4", "captured_at", "failure_code", "failure_message",
+            "payment_id",
+            "method",
+            "provider",
+            "amount",
+            "status",
+            "card_brand",
+            "card_last4",
+            "captured_at",
+            "failure_code",
+            "failure_message",
         ]
         read_only_fields = fields
 
@@ -53,8 +67,15 @@ class RefundSerializer(serializers.ModelSerializer):
     class Meta:
         model = Refund
         fields = [
-            "refund_id", "pnr", "amount", "penalty", "status", "reason",
-            "provider_refund_id", "processed_at", "created_at",
+            "refund_id",
+            "pnr",
+            "amount",
+            "penalty",
+            "status",
+            "reason",
+            "provider_refund_id",
+            "processed_at",
+            "created_at",
         ]
         read_only_fields = fields
 

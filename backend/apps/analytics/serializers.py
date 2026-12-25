@@ -1,11 +1,25 @@
 from rest_framework import serializers
 
 EVENT_NAMES = [
-    "page_view", "search_submitted", "search_results_rendered", "filter_applied",
-    "sort_changed", "offer_viewed", "offer_selected", "pax_details_started",
-    "pax_details_completed", "ancillary_added", "ancillary_removed", "seat_selected",
-    "payment_started", "payment_failed", "booking_confirmed", "checkin_started",
-    "checkin_completed", "error_shown", "api_latency",
+    "page_view",
+    "search_submitted",
+    "search_results_rendered",
+    "filter_applied",
+    "sort_changed",
+    "offer_viewed",
+    "offer_selected",
+    "pax_details_started",
+    "pax_details_completed",
+    "ancillary_added",
+    "ancillary_removed",
+    "seat_selected",
+    "payment_started",
+    "payment_failed",
+    "booking_confirmed",
+    "checkin_started",
+    "checkin_completed",
+    "error_shown",
+    "api_latency",
 ]
 
 
@@ -44,9 +58,7 @@ class ReportWindowSerializer(serializers.Serializer):
         )
 
         if attrs["date_from"] > attrs["date_to"]:
-            raise serializers.ValidationError(
-                {"date_from": "date_from cannot be after date_to."}
-            )
+            raise serializers.ValidationError({"date_from": "date_from cannot be after date_to."})
         if (attrs["date_to"] - attrs["date_from"]).days > MAX_REPORT_SPAN_DAYS:
             raise serializers.ValidationError(
                 {"date_from": f"A report spans at most {MAX_REPORT_SPAN_DAYS} days."}

@@ -18,8 +18,16 @@ class BookingClassSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = BookingClass
-        fields = ["id", "rbd", "authorised", "sold", "held", "seats_available",
-                  "is_open", "sort_order"]
+        fields = [
+            "id",
+            "rbd",
+            "authorised",
+            "sold",
+            "held",
+            "seats_available",
+            "is_open",
+            "sort_order",
+        ]
         read_only_fields = ["id", "sold", "held", "seats_available"]
 
 
@@ -29,8 +37,16 @@ class CabinConfigSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = CabinConfig
-        fields = ["id", "cabin", "capacity", "seats_sold", "seats_held",
-                  "oversell_allowance", "seats_available", "booking_classes"]
+        fields = [
+            "id",
+            "cabin",
+            "capacity",
+            "seats_sold",
+            "seats_held",
+            "oversell_allowance",
+            "seats_available",
+            "booking_classes",
+        ]
         read_only_fields = ["id", "seats_sold", "seats_held", "seats_available"]
 
 
@@ -43,9 +59,21 @@ class FlightSerializer(serializers.ModelSerializer):
     class Meta:
         model = Flight
         fields = [
-            "public_id", "designator", "airline", "flight_number", "origin", "destination",
-            "departure_utc", "arrival_utc", "departure_local", "arrival_local",
-            "duration_minutes", "status", "gate", "terminal", "delay_minutes",
+            "public_id",
+            "designator",
+            "airline",
+            "flight_number",
+            "origin",
+            "destination",
+            "departure_utc",
+            "arrival_utc",
+            "departure_local",
+            "arrival_local",
+            "duration_minutes",
+            "status",
+            "gate",
+            "terminal",
+            "delay_minutes",
         ]
         read_only_fields = fields
 
@@ -67,16 +95,31 @@ class FlightOpsSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Flight
-        fields = ["public_id", "status", "gate", "terminal", "delay_minutes",
-                  "actual_departure_utc"]
+        fields = [
+            "public_id",
+            "status",
+            "gate",
+            "terminal",
+            "delay_minutes",
+            "actual_departure_utc",
+        ]
         read_only_fields = ["public_id"]
 
 
 class SeatSerializer(serializers.ModelSerializer):
     class Meta:
         model = Seat
-        fields = ["seat_number", "row", "column", "cabin", "characteristics",
-                  "is_exit_row", "status", "seat_fee_amount", "seat_fee_currency"]
+        fields = [
+            "seat_number",
+            "row",
+            "column",
+            "cabin",
+            "characteristics",
+            "is_exit_row",
+            "status",
+            "seat_fee_amount",
+            "seat_fee_currency",
+        ]
         read_only_fields = fields
 
 
@@ -96,9 +139,20 @@ class FlightScheduleSerializer(serializers.ModelSerializer):
     class Meta:
         model = FlightSchedule
         fields = [
-            "id", "airline", "flight_number", "route", "aircraft", "seat_map_template",
-            "dep_time_local", "arr_time_local", "arrival_day_offset", "days_of_week",
-            "effective_from", "effective_to", "status", "default_cabin_capacity",
+            "id",
+            "airline",
+            "flight_number",
+            "route",
+            "aircraft",
+            "seat_map_template",
+            "dep_time_local",
+            "arr_time_local",
+            "arrival_day_offset",
+            "days_of_week",
+            "effective_from",
+            "effective_to",
+            "status",
+            "default_cabin_capacity",
         ]
 
     def validate_days_of_week(self, value: list[bool]) -> list[bool]:

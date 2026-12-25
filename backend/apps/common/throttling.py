@@ -6,10 +6,16 @@ from rest_framework.throttling import ScopedRateThrottle
 _RATE = re.compile(r"^(?P<num>\d+)/(?P<count>\d*)(?P<unit>[a-z]+)$")
 
 _SECONDS = {
-    "s": 1, "sec": 1, "second": 1,
-    "m": 60, "min": 60, "minute": 60,
-    "h": 3600, "hour": 3600,
-    "d": 86400, "day": 86400,
+    "s": 1,
+    "sec": 1,
+    "second": 1,
+    "m": 60,
+    "min": 60,
+    "minute": 60,
+    "h": 3600,
+    "hour": 3600,
+    "d": 86400,
+    "day": 86400,
 }
 
 

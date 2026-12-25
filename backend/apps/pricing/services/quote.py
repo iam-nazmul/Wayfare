@@ -183,13 +183,15 @@ def quote_itinerary(
     for flight, cabin, rbd in legs:
         departure = flight.departure_utc.date()
         adult_fare = find_fare(
-            flight, cabin, rbd, departure=departure, return_date=return_date,
+            flight,
+            cabin,
+            rbd,
+            departure=departure,
+            return_date=return_date,
             passenger_type=PassengerType.ADULT,
         )
         if adult_fare is None:
-            raise NoFareFound(
-                f"No fare for {flight.designator} {cabin}/{rbd} on {departure}."
-            )
+            raise NoFareFound(f"No fare for {flight.designator} {cabin}/{rbd} on {departure}.")
 
         leg_total = Money.zero(currency)
         for passenger_type, count in passengers.as_types():
@@ -197,7 +199,11 @@ def quote_itinerary(
                 continue
             fare = (
                 find_fare(
-                    flight, cabin, rbd, departure=departure, return_date=return_date,
+                    flight,
+                    cabin,
+                    rbd,
+                    departure=departure,
+                    return_date=return_date,
                     passenger_type=passenger_type,
                 )
                 or adult_fare
@@ -242,7 +248,8 @@ def _taxes(
     }
 
     rules = TaxRule.objects.filter(is_active=True).filter(
-        Q(airport_id__in=airports) | Q(country_id__in=countries)
+        Q(airport_id__in=airports)
+        | Q(country_id__in=countries)
         | (Q(airport__isnull=True) & Q(country__isnull=True))
     )
 
@@ -255,15 +262,25 @@ def _taxes(
         elif rule.applies_to == TaxScope.SEGMENT:
             multiplier = len(legs) * passengers.total
         elif rule.applies_to == TaxScope.DEPARTURE:
-            multiplier = sum(
-                1 for leg in legs if _matches(rule, leg[0].origin_airport_id,
-                                              leg[0].origin_airport.country_id)
-            ) * passengers.total
+            multiplier = (
+                sum(
+                    1
+                    for leg in legs
+                    if _matches(rule, leg[0].origin_airport_id, leg[0].origin_airport.country_id)
+                )
+                * passengers.total
+            )
         else:
-            multiplier = sum(
-                1 for leg in legs if _matches(rule, leg[0].destination_airport_id,
-                                              leg[0].destination_airport.country_id)
-            ) * passengers.total
+            multiplier = (
+                sum(
+                    1
+                    for leg in legs
+                    if _matches(
+                        rule, leg[0].destination_airport_id, leg[0].destination_airport.country_id
+                    )
+                )
+                * passengers.total
+            )
 
         if multiplier == 0:
             continue

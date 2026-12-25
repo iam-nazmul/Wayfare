@@ -90,9 +90,7 @@ def search_conversion(date_from: date, date_to: date, **filters) -> Report:
         """,
         {**_window(date_from, date_to), "sold": SOLD_STATUSES},
     )
-    return Report(
-        ["origin", "destination", "searches", "bookings", "conversion_pct"], rows
-    )
+    return Report(["origin", "destination", "searches", "bookings", "conversion_pct"], rows)
 
 
 def revenue(date_from: date, date_to: date, **filters) -> Report:
@@ -118,8 +116,14 @@ def revenue(date_from: date, date_to: date, **filters) -> Report:
     )
     return Report(
         [
-            "day", "origin", "destination", "cabin", "source_channel",
-            "bookings", "passengers", "revenue_usd",
+            "day",
+            "origin",
+            "destination",
+            "cabin",
+            "source_channel",
+            "bookings",
+            "passengers",
+            "revenue_usd",
         ],
         rows,
     )
@@ -158,8 +162,15 @@ def load_factor(date_from: date, date_to: date, **filters) -> Report:
 
     return Report(
         [
-            "designator", "origin", "destination", "cabin", "departure",
-            "capacity", "sold", "held", "load_factor_pct",
+            "designator",
+            "origin",
+            "destination",
+            "cabin",
+            "departure",
+            "capacity",
+            "sold",
+            "held",
+            "load_factor_pct",
         ],
         [
             [
@@ -217,9 +228,7 @@ def abandonment(date_from: date, date_to: date, **filters) -> Report:
         """,
         _window(date_from, date_to),
     )
-    return Report(
-        ["session_id", "last_seen", "last_page", "last_error", "device_type"], rows
-    )
+    return Report(["session_id", "last_seen", "last_page", "last_error", "device_type"], rows)
 
 
 def api_health(date_from: date, date_to: date, **filters) -> Report:
@@ -244,8 +253,14 @@ def api_health(date_from: date, date_to: date, **filters) -> Report:
     )
     return Report(
         [
-            "route", "requests", "p50_ms", "p95_ms", "p99_ms",
-            "server_errors", "client_errors", "error_rate_pct",
+            "route",
+            "requests",
+            "p50_ms",
+            "p95_ms",
+            "p99_ms",
+            "server_errors",
+            "client_errors",
+            "error_rate_pct",
         ],
         rows,
     )
@@ -282,8 +297,14 @@ def fare_trend(date_from: date, date_to: date, **filters) -> Report:
     )
     return Report(
         [
-            "day", "origin", "destination", "depart_date", "cabin",
-            "cheapest", "currency", "seats_remaining",
+            "day",
+            "origin",
+            "destination",
+            "depart_date",
+            "cabin",
+            "cheapest",
+            "currency",
+            "seats_remaining",
         ],
         rows,
     )

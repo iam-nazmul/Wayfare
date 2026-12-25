@@ -12,8 +12,16 @@ class PaymentIntentAdmin(admin.ModelAdmin):
 
 @admin.register(Payment)
 class PaymentAdmin(admin.ModelAdmin):
-    list_display = ("provider_charge_id", "booking", "amount", "currency", "status",
-                    "card_brand", "card_last4", "captured_at")
+    list_display = (
+        "provider_charge_id",
+        "booking",
+        "amount",
+        "currency",
+        "status",
+        "card_brand",
+        "card_last4",
+        "captured_at",
+    )
     list_filter = ("provider", "status", "card_brand")
     search_fields = ("provider_charge_id", "booking__pnr")
 
@@ -40,7 +48,13 @@ class LedgerEntryAdmin(admin.ModelAdmin):
 
 @admin.register(ProviderWebhookEvent)
 class ProviderWebhookEventAdmin(admin.ModelAdmin):
-    list_display = ("provider_event_id", "provider", "event_type", "signature_verified",
-                    "processed_at", "attempts")
+    list_display = (
+        "provider_event_id",
+        "provider",
+        "event_type",
+        "signature_verified",
+        "processed_at",
+        "attempts",
+    )
     list_filter = ("provider", "event_type", "signature_verified")
     readonly_fields = ("payload",)

@@ -15,21 +15,60 @@ CONSUMER = "worker-1"
 BATCH = 5_000
 
 CLICKSTREAM_COLUMNS = [
-    "event_id", "event_time", "event_name", "session_id", "anon_id", "user_id",
-    "page_path", "referrer", "device_type", "origin", "destination", "cabin",
-    "pax_count", "amount", "currency", "duration_ms", "props",
+    "event_id",
+    "event_time",
+    "event_name",
+    "session_id",
+    "anon_id",
+    "user_id",
+    "page_path",
+    "referrer",
+    "device_type",
+    "origin",
+    "destination",
+    "cabin",
+    "pax_count",
+    "amount",
+    "currency",
+    "duration_ms",
+    "props",
 ]
 
 REQUEST_LOG_COLUMNS = [
-    "request_id", "ts", "method", "path", "route", "status",
-    "duration_ms", "user_id", "ip", "user_agent", "error_code",
+    "request_id",
+    "ts",
+    "method",
+    "path",
+    "route",
+    "status",
+    "duration_ms",
+    "user_id",
+    "ip",
+    "user_agent",
+    "error_code",
 ]
 
 SEARCH_LOG_COLUMNS = [
-    "search_id", "event_time", "session_id", "user_id", "origin", "destination",
-    "depart_date", "return_date", "trip_type", "pax_adults", "pax_children",
-    "pax_infants", "cabin", "currency", "results_count", "cheapest_amount",
-    "median_amount", "cache_hit", "latency_ms", "partial",
+    "search_id",
+    "event_time",
+    "session_id",
+    "user_id",
+    "origin",
+    "destination",
+    "depart_date",
+    "return_date",
+    "trip_type",
+    "pax_adults",
+    "pax_children",
+    "pax_infants",
+    "cabin",
+    "currency",
+    "results_count",
+    "cheapest_amount",
+    "median_amount",
+    "cache_hit",
+    "latency_ms",
+    "partial",
 ]
 
 
@@ -169,15 +208,37 @@ def _ts(value) -> datetime:
 
 
 MIRROR_COLUMNS = [
-    "booking_id", "pnr", "status", "user_id", "agency_id", "origin", "destination",
-    "trip_type", "cabin", "pax_count", "base_amount", "tax_amount", "ancillary_amount",
-    "total_amount", "total_amount_usd", "currency", "source_channel",
-    "booked_at", "departure_at", "updated_at",
+    "booking_id",
+    "pnr",
+    "status",
+    "user_id",
+    "agency_id",
+    "origin",
+    "destination",
+    "trip_type",
+    "cabin",
+    "pax_count",
+    "base_amount",
+    "tax_amount",
+    "ancillary_amount",
+    "total_amount",
+    "total_amount_usd",
+    "currency",
+    "source_channel",
+    "booked_at",
+    "departure_at",
+    "updated_at",
 ]
 
 FARE_HISTORY_COLUMNS = [
-    "captured_at", "origin", "destination", "depart_date", "cabin",
-    "cheapest_amount", "currency", "seats_remaining",
+    "captured_at",
+    "origin",
+    "destination",
+    "depart_date",
+    "cabin",
+    "cheapest_amount",
+    "currency",
+    "seats_remaining",
 ]
 
 #: Where the incremental cursor lives between runs. Losing it re-mirrors, which is harmless:

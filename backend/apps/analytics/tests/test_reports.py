@@ -61,11 +61,7 @@ def test_the_collector_records_the_device(client):
     with patch("apps.analytics.views.push") as push:
         response = client.post(
             reverse("v1:collect"),
-            {
-                "events": [
-                    {"event_name": "page_view", "session_id": "s1", "page_path": "/"}
-                ]
-            },
+            {"events": [{"event_name": "page_view", "session_id": "s1", "page_path": "/"}]},
             format="json",
             HTTP_USER_AGENT="Mozilla/5.0 (iPhone; CPU iPhone OS 17_0) Mobile/15E148",
         )
@@ -154,9 +150,7 @@ def test_a_different_window_is_a_different_cache_entry(client, ops_agent, fake_q
 
 def test_csv_is_streamed_when_asked_for(client, ops_agent, fake_query):
     client.force_authenticate(ops_agent)
-    response = client.get(
-        reverse("v1:ops-report", args=["top-routes"]), HTTP_ACCEPT="text/csv"
-    )
+    response = client.get(reverse("v1:ops-report", args=["top-routes"]), HTTP_ACCEPT="text/csv")
 
     assert response.status_code == 200
     assert response["Content-Type"] == "text/csv"
@@ -229,7 +223,11 @@ def booking(make_flight, make_fare, db):
         currency="USD",
     )
     BookingSegment.objects.create(
-        booking=entry, flight=flight, sequence=0, cabin="ECONOMY", rbd="Y",
+        booking=entry,
+        flight=flight,
+        sequence=0,
+        cabin="ECONOMY",
+        rbd="Y",
         marketing_flight_number=flight.designator,
     )
     Passenger.objects.create(

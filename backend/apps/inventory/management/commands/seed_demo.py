@@ -40,7 +40,15 @@ AIRPORTS = [
     ("LGW", "Gatwick", "London", "GB", "Europe/London", 51.148, -0.190),
     ("MAN", "Manchester", "Manchester", "GB", "Europe/London", 53.365, -2.272),
     ("JFK", "John F. Kennedy International", "New York", "US", "America/New_York", 40.641, -73.778),
-    ("LAX", "Los Angeles International", "Los Angeles", "US", "America/Los_Angeles", 33.942, -118.408),
+    (
+        "LAX",
+        "Los Angeles International",
+        "Los Angeles",
+        "US",
+        "America/Los_Angeles",
+        33.942,
+        -118.408,
+    ),
     ("SIN", "Changi", "Singapore", "SG", "Asia/Singapore", 1.364, 103.991),
     ("DEL", "Indira Gandhi International", "Delhi", "IN", "Asia/Kolkata", 28.556, 77.100),
     ("BOM", "Chhatrapati Shivaji Maharaj", "Mumbai", "IN", "Asia/Kolkata", 19.089, 72.868),
@@ -71,34 +79,131 @@ CURRENCIES = [
 
 # (airline, number, origin, destination, dep, arr, day_offset, aircraft, capacity)
 SCHEDULES = [
-    ("WF", "101", "DAC", "DXB", time(2, 30), time(5, 45), 0, "32N", {"ECONOMY": 156, "BUSINESS": 16}),
-    ("WF", "102", "DXB", "DAC", time(8, 30), time(15, 40), 0, "32N", {"ECONOMY": 156, "BUSINESS": 16}),
-    ("WF", "201", "DAC", "LHR", time(9, 15), time(15, 30), 0, "789", {"ECONOMY": 240, "PREMIUM_ECONOMY": 28, "BUSINESS": 22}),
-    ("WF", "202", "LHR", "DAC", time(19, 45), time(13, 20), 1, "789", {"ECONOMY": 240, "PREMIUM_ECONOMY": 28, "BUSINESS": 22}),
+    (
+        "WF",
+        "101",
+        "DAC",
+        "DXB",
+        time(2, 30),
+        time(5, 45),
+        0,
+        "32N",
+        {"ECONOMY": 156, "BUSINESS": 16},
+    ),
+    (
+        "WF",
+        "102",
+        "DXB",
+        "DAC",
+        time(8, 30),
+        time(15, 40),
+        0,
+        "32N",
+        {"ECONOMY": 156, "BUSINESS": 16},
+    ),
+    (
+        "WF",
+        "201",
+        "DAC",
+        "LHR",
+        time(9, 15),
+        time(15, 30),
+        0,
+        "789",
+        {"ECONOMY": 240, "PREMIUM_ECONOMY": 28, "BUSINESS": 22},
+    ),
+    (
+        "WF",
+        "202",
+        "LHR",
+        "DAC",
+        time(19, 45),
+        time(13, 20),
+        1,
+        "789",
+        {"ECONOMY": 240, "PREMIUM_ECONOMY": 28, "BUSINESS": 22},
+    ),
     ("WF", "310", "DAC", "CGP", time(7, 0), time(8, 0), 0, "AT7", {"ECONOMY": 72}),
     ("WF", "311", "CGP", "DAC", time(9, 0), time(10, 0), 0, "AT7", {"ECONOMY": 72}),
     ("WF", "320", "DAC", "CXB", time(11, 30), time(12, 40), 0, "AT7", {"ECONOMY": 72}),
     ("WF", "321", "CXB", "DAC", time(13, 30), time(14, 40), 0, "AT7", {"ECONOMY": 72}),
     ("BS", "440", "DAC", "SIN", time(23, 55), time(6, 30), 1, "32N", {"ECONOMY": 168}),
     ("BS", "441", "SIN", "DAC", time(8, 20), time(10, 15), 0, "32N", {"ECONOMY": 168}),
-    ("GX", "550", "DXB", "LHR", time(3, 10), time(7, 25), 0, "77W", {"ECONOMY": 300, "BUSINESS": 42}),
-    ("GX", "551", "LHR", "DXB", time(10, 5), time(20, 30), 0, "77W", {"ECONOMY": 300, "BUSINESS": 42}),
+    (
+        "GX",
+        "550",
+        "DXB",
+        "LHR",
+        time(3, 10),
+        time(7, 25),
+        0,
+        "77W",
+        {"ECONOMY": 300, "BUSINESS": 42},
+    ),
+    (
+        "GX",
+        "551",
+        "LHR",
+        "DXB",
+        time(10, 5),
+        time(20, 30),
+        0,
+        "77W",
+        {"ECONOMY": 300, "BUSINESS": 42},
+    ),
     ("GX", "560", "DXB", "DEL", time(9, 40), time(14, 25), 0, "32N", {"ECONOMY": 174}),
-    ("NA", "700", "LHR", "JFK", time(11, 0), time(14, 10), 0, "789", {"ECONOMY": 250, "BUSINESS": 40}),
-    ("NA", "701", "JFK", "LHR", time(21, 30), time(9, 40), 1, "789", {"ECONOMY": 250, "BUSINESS": 40}),
-    ("NA", "720", "LHR", "BKK", time(12, 30), time(6, 45), 1, "77W", {"ECONOMY": 310, "BUSINESS": 32}),
+    (
+        "NA",
+        "700",
+        "LHR",
+        "JFK",
+        time(11, 0),
+        time(14, 10),
+        0,
+        "789",
+        {"ECONOMY": 250, "BUSINESS": 40},
+    ),
+    (
+        "NA",
+        "701",
+        "JFK",
+        "LHR",
+        time(21, 30),
+        time(9, 40),
+        1,
+        "789",
+        {"ECONOMY": 250, "BUSINESS": 40},
+    ),
+    (
+        "NA",
+        "720",
+        "LHR",
+        "BKK",
+        time(12, 30),
+        time(6, 45),
+        1,
+        "77W",
+        {"ECONOMY": 310, "BUSINESS": 32},
+    ),
 ]
 
 # One-way adult base fare in USD for the cheapest economy bucket on each market.
 MARKET_BASE_FARE = {
-    ("DAC", "DXB"): 210, ("DXB", "DAC"): 205,
-    ("DAC", "LHR"): 480, ("LHR", "DAC"): 495,
-    ("DAC", "CGP"): 38, ("CGP", "DAC"): 38,
-    ("DAC", "CXB"): 42, ("CXB", "DAC"): 42,
-    ("DAC", "SIN"): 260, ("SIN", "DAC"): 255,
-    ("DXB", "LHR"): 320, ("LHR", "DXB"): 330,
+    ("DAC", "DXB"): 210,
+    ("DXB", "DAC"): 205,
+    ("DAC", "LHR"): 480,
+    ("LHR", "DAC"): 495,
+    ("DAC", "CGP"): 38,
+    ("CGP", "DAC"): 38,
+    ("DAC", "CXB"): 42,
+    ("CXB", "DAC"): 42,
+    ("DAC", "SIN"): 260,
+    ("SIN", "DAC"): 255,
+    ("DXB", "LHR"): 320,
+    ("LHR", "DXB"): 330,
     ("DXB", "DEL"): 145,
-    ("LHR", "JFK"): 390, ("JFK", "LHR"): 405,
+    ("LHR", "JFK"): 390,
+    ("JFK", "LHR"): 405,
     ("LHR", "BKK"): 520,
 }
 
@@ -111,48 +216,132 @@ CABIN_MULTIPLIER = {
 
 FARE_FAMILIES = {
     "ECONOMY": {
-        "BASIC": {"name": "Economy Basic", "changeable": False, "change_fee": 0,
-                  "refundable": False, "refund_fee": 0, "free_seats": False, "sort_order": 0,
-                  "baggage": {"cabin_kg": 7, "checked_kg": 0, "pieces": 0}},
-        "STANDARD": {"name": "Economy Standard", "changeable": True, "change_fee": 60,
-                     "refundable": False, "refund_fee": 0, "free_seats": True, "sort_order": 1,
-                     "baggage": {"cabin_kg": 7, "checked_kg": 23, "pieces": 1}},
-        "FLEX": {"name": "Economy Flex", "changeable": True, "change_fee": 0,
-                 "refundable": True, "refund_fee": 40, "free_seats": True, "sort_order": 2,
-                 "baggage": {"cabin_kg": 10, "checked_kg": 32, "pieces": 2}},
+        "BASIC": {
+            "name": "Economy Basic",
+            "changeable": False,
+            "change_fee": 0,
+            "refundable": False,
+            "refund_fee": 0,
+            "free_seats": False,
+            "sort_order": 0,
+            "baggage": {"cabin_kg": 7, "checked_kg": 0, "pieces": 0},
+        },
+        "STANDARD": {
+            "name": "Economy Standard",
+            "changeable": True,
+            "change_fee": 60,
+            "refundable": False,
+            "refund_fee": 0,
+            "free_seats": True,
+            "sort_order": 1,
+            "baggage": {"cabin_kg": 7, "checked_kg": 23, "pieces": 1},
+        },
+        "FLEX": {
+            "name": "Economy Flex",
+            "changeable": True,
+            "change_fee": 0,
+            "refundable": True,
+            "refund_fee": 40,
+            "free_seats": True,
+            "sort_order": 2,
+            "baggage": {"cabin_kg": 10, "checked_kg": 32, "pieces": 2},
+        },
     },
     "PREMIUM_ECONOMY": {
-        "BASIC": {"name": "Premium Basic", "changeable": False, "change_fee": 0,
-                  "refundable": False, "refund_fee": 0, "free_seats": True, "sort_order": 0,
-                  "baggage": {"cabin_kg": 10, "checked_kg": 23, "pieces": 1}},
-        "STANDARD": {"name": "Premium Standard", "changeable": True, "change_fee": 80,
-                     "refundable": False, "refund_fee": 0, "free_seats": True, "sort_order": 1,
-                     "baggage": {"cabin_kg": 10, "checked_kg": 32, "pieces": 2}},
-        "FLEX": {"name": "Premium Flex", "changeable": True, "change_fee": 0,
-                 "refundable": True, "refund_fee": 60, "free_seats": True, "sort_order": 2,
-                 "baggage": {"cabin_kg": 12, "checked_kg": 32, "pieces": 2}},
+        "BASIC": {
+            "name": "Premium Basic",
+            "changeable": False,
+            "change_fee": 0,
+            "refundable": False,
+            "refund_fee": 0,
+            "free_seats": True,
+            "sort_order": 0,
+            "baggage": {"cabin_kg": 10, "checked_kg": 23, "pieces": 1},
+        },
+        "STANDARD": {
+            "name": "Premium Standard",
+            "changeable": True,
+            "change_fee": 80,
+            "refundable": False,
+            "refund_fee": 0,
+            "free_seats": True,
+            "sort_order": 1,
+            "baggage": {"cabin_kg": 10, "checked_kg": 32, "pieces": 2},
+        },
+        "FLEX": {
+            "name": "Premium Flex",
+            "changeable": True,
+            "change_fee": 0,
+            "refundable": True,
+            "refund_fee": 60,
+            "free_seats": True,
+            "sort_order": 2,
+            "baggage": {"cabin_kg": 12, "checked_kg": 32, "pieces": 2},
+        },
     },
     "BUSINESS": {
-        "BASIC": {"name": "Business Saver", "changeable": True, "change_fee": 120,
-                  "refundable": False, "refund_fee": 0, "free_seats": True, "sort_order": 0,
-                  "baggage": {"cabin_kg": 14, "checked_kg": 32, "pieces": 2}},
-        "STANDARD": {"name": "Business", "changeable": True, "change_fee": 60,
-                     "refundable": True, "refund_fee": 120, "free_seats": True, "sort_order": 1,
-                     "baggage": {"cabin_kg": 14, "checked_kg": 32, "pieces": 2}},
-        "FLEX": {"name": "Business Flex", "changeable": True, "change_fee": 0,
-                 "refundable": True, "refund_fee": 0, "free_seats": True, "sort_order": 2,
-                 "baggage": {"cabin_kg": 18, "checked_kg": 32, "pieces": 3}},
+        "BASIC": {
+            "name": "Business Saver",
+            "changeable": True,
+            "change_fee": 120,
+            "refundable": False,
+            "refund_fee": 0,
+            "free_seats": True,
+            "sort_order": 0,
+            "baggage": {"cabin_kg": 14, "checked_kg": 32, "pieces": 2},
+        },
+        "STANDARD": {
+            "name": "Business",
+            "changeable": True,
+            "change_fee": 60,
+            "refundable": True,
+            "refund_fee": 120,
+            "free_seats": True,
+            "sort_order": 1,
+            "baggage": {"cabin_kg": 14, "checked_kg": 32, "pieces": 2},
+        },
+        "FLEX": {
+            "name": "Business Flex",
+            "changeable": True,
+            "change_fee": 0,
+            "refundable": True,
+            "refund_fee": 0,
+            "free_seats": True,
+            "sort_order": 2,
+            "baggage": {"cabin_kg": 18, "checked_kg": 32, "pieces": 3},
+        },
     },
     "FIRST": {
-        "STANDARD": {"name": "First", "changeable": True, "change_fee": 0,
-                     "refundable": True, "refund_fee": 150, "free_seats": True, "sort_order": 0,
-                     "baggage": {"cabin_kg": 20, "checked_kg": 40, "pieces": 3}},
-        "FLEX": {"name": "First Flex", "changeable": True, "change_fee": 0,
-                 "refundable": True, "refund_fee": 0, "free_seats": True, "sort_order": 1,
-                 "baggage": {"cabin_kg": 20, "checked_kg": 40, "pieces": 3}},
-        "BASIC": {"name": "First Saver", "changeable": True, "change_fee": 200,
-                  "refundable": False, "refund_fee": 0, "free_seats": True, "sort_order": 0,
-                  "baggage": {"cabin_kg": 20, "checked_kg": 40, "pieces": 3}},
+        "STANDARD": {
+            "name": "First",
+            "changeable": True,
+            "change_fee": 0,
+            "refundable": True,
+            "refund_fee": 150,
+            "free_seats": True,
+            "sort_order": 0,
+            "baggage": {"cabin_kg": 20, "checked_kg": 40, "pieces": 3},
+        },
+        "FLEX": {
+            "name": "First Flex",
+            "changeable": True,
+            "change_fee": 0,
+            "refundable": True,
+            "refund_fee": 0,
+            "free_seats": True,
+            "sort_order": 1,
+            "baggage": {"cabin_kg": 20, "checked_kg": 40, "pieces": 3},
+        },
+        "BASIC": {
+            "name": "First Saver",
+            "changeable": True,
+            "change_fee": 200,
+            "refundable": False,
+            "refund_fee": 0,
+            "free_seats": True,
+            "sort_order": 0,
+            "baggage": {"cabin_kg": 20, "checked_kg": 40, "pieces": 3},
+        },
     },
 }
 
@@ -173,30 +362,54 @@ SEAT_MAPS = {
     "32N": {
         "cabins": [
             {"cabin": "BUSINESS", "rows": [1, 4], "columns": "AC DF", "seat_fee": 0},
-            {"cabin": "ECONOMY", "rows": [10, 35], "columns": "ABC DEF",
-             "exit_rows": [14, 15], "seat_fee": 12},
+            {
+                "cabin": "ECONOMY",
+                "rows": [10, 35],
+                "columns": "ABC DEF",
+                "exit_rows": [14, 15],
+                "seat_fee": 12,
+            },
         ]
     },
     "789": {
         "cabins": [
             {"cabin": "BUSINESS", "rows": [1, 6], "columns": "AC DG HK", "seat_fee": 0},
-            {"cabin": "PREMIUM_ECONOMY", "rows": [10, 14], "columns": "ABC DEF GHK",
-             "seat_fee": 25},
-            {"cabin": "ECONOMY", "rows": [20, 45], "columns": "ABC DEF GHK",
-             "exit_rows": [20, 30], "seat_fee": 18},
+            {
+                "cabin": "PREMIUM_ECONOMY",
+                "rows": [10, 14],
+                "columns": "ABC DEF GHK",
+                "seat_fee": 25,
+            },
+            {
+                "cabin": "ECONOMY",
+                "rows": [20, 45],
+                "columns": "ABC DEF GHK",
+                "exit_rows": [20, 30],
+                "seat_fee": 18,
+            },
         ]
     },
     "77W": {
         "cabins": [
             {"cabin": "BUSINESS", "rows": [1, 8], "columns": "AC DG HK", "seat_fee": 0},
-            {"cabin": "ECONOMY", "rows": [20, 50], "columns": "ABC DEFG HJK",
-             "exit_rows": [20, 35], "seat_fee": 20},
+            {
+                "cabin": "ECONOMY",
+                "rows": [20, 50],
+                "columns": "ABC DEFG HJK",
+                "exit_rows": [20, 35],
+                "seat_fee": 20,
+            },
         ]
     },
     "AT7": {
         "cabins": [
-            {"cabin": "ECONOMY", "rows": [1, 18], "columns": "AB CD",
-             "exit_rows": [10], "seat_fee": 6},
+            {
+                "cabin": "ECONOMY",
+                "rows": [1, 18],
+                "columns": "AB CD",
+                "exit_rows": [10],
+                "seat_fee": 6,
+            },
         ]
     },
 }
@@ -312,8 +525,10 @@ class Command(BaseCommand):
 
         if not User.objects.filter(email="admin@wayfare.local").exists():
             User.objects.create_superuser(
-                email="admin@wayfare.local", password=DEMO_PASSWORD,
-                first_name="Site", last_name="Admin",
+                email="admin@wayfare.local",
+                password=DEMO_PASSWORD,
+                first_name="Site",
+                last_name="Admin",
             )
 
     def _pricing(self) -> None:
@@ -347,7 +562,7 @@ class Command(BaseCommand):
                     )
                     families[(airline, cabin, tier)] = family
 
-        for airline, number, origin, dest, *rest in SCHEDULES:
+        for airline, _number, origin, dest, *rest in SCHEDULES:
             capacity = rest[4]
             base_usd = MARKET_BASE_FARE.get((origin, dest)) or MARKET_BASE_FARE.get(
                 (dest, origin), 120
@@ -357,7 +572,9 @@ class Command(BaseCommand):
                 multiplier = CABIN_MULTIPLIER[cabin]
                 for order, rbd in enumerate(DEFAULT_RBDS.get(cabin, [])):
                     # Cheapest bucket last in the ladder: each step down the ladder is +18%.
-                    ladder = Decimal("1.0") + (Decimal("0.18") * (len(DEFAULT_RBDS[cabin]) - 1 - order))
+                    ladder = Decimal("1.0") + (
+                        Decimal("0.18") * (len(DEFAULT_RBDS[cabin]) - 1 - order)
+                    )
                     tier = "FLEX" if order == 0 else ("STANDARD" if order < 3 else "BASIC")
                     amount = (Decimal(base_usd) * Decimal(str(multiplier)) * ladder).quantize(
                         Decimal("0.01")

@@ -113,9 +113,7 @@ def offer_rebooking(disruption: Disruption, booking: Booking) -> list[RebookOpti
 
     seats = booking.passengers.exclude(type="INF").count() or 1
     expires_at = timezone.now() + timedelta(hours=REBOOK_OPTION_TTL_HOURS)
-    existing = set(
-        booking.rebook_options.values_list("proposed_flight_id", flat=True)
-    )
+    existing = set(booking.rebook_options.values_list("proposed_flight_id", flat=True))
 
     options: list[RebookOption] = []
     for offset in REBOOK_DAY_OFFSETS:

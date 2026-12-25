@@ -62,8 +62,7 @@ def _book_and_pay(client, flight) -> Booking:
         {
             "offer_id": offer_id,
             "passengers": [
-                {"type": "ADT", "first_name": "Nazmul", "last_name": "Islam",
-                 "dob": "1990-05-14"}
+                {"type": "ADT", "first_name": "Nazmul", "last_name": "Islam", "dob": "1990-05-14"}
             ],
             "contact": {"email": "traveller@example.com"},
         },

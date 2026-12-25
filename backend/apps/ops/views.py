@@ -43,9 +43,7 @@ class RebookOptionListView(APIView):
 
     def get(self, request, pnr):
         booking = _booking_or_404(request, pnr)
-        return Response(
-            RebookOptionSerializer(rebook_options_for(booking), many=True).data
-        )
+        return Response(RebookOptionSerializer(rebook_options_for(booking), many=True).data)
 
 
 @extend_schema(

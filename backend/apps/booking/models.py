@@ -14,7 +14,10 @@ class SearchQuery(PublicIdModel, TimestampedModel):
     """Thin record of an executed search. The rich analytics row goes to ClickHouse."""
 
     user = models.ForeignKey(
-        "accounts.User", on_delete=models.SET_NULL, null=True, blank=True,
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="searches",
     )
     session_id = models.CharField(max_length=64, blank=True)
@@ -34,9 +37,7 @@ class SearchQuery(PublicIdModel, TimestampedModel):
 
     class Meta:
         indexes = [
-            models.Index(
-                fields=["origin", "destination", "depart_date"], name="idx_search_market"
-            ),
+            models.Index(fields=["origin", "destination", "depart_date"], name="idx_search_market"),
             models.Index(fields=["-created_at"], name="idx_search_recent"),
         ]
         verbose_name_plural = "search queries"
@@ -53,15 +54,16 @@ class Offer(TimestampedModel):
     """
 
     offer_id = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)
-    search_query = models.ForeignKey(
-        SearchQuery, on_delete=models.CASCADE, related_name="offers"
-    )
+    search_query = models.ForeignKey(SearchQuery, on_delete=models.CASCADE, related_name="offers")
     itinerary = models.JSONField(default=dict)
     price_breakdown = models.JSONField(default=dict)
     total_amount = models.DecimalField(max_digits=12, decimal_places=2)
     currency = models.CharField(max_length=3, default="USD")
     fare_family = models.ForeignKey(
-        "pricing.FareFamily", on_delete=models.SET_NULL, null=True, blank=True,
+        "pricing.FareFamily",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="offers",
     )
     seats_remaining = models.PositiveSmallIntegerField(default=0)
@@ -89,19 +91,23 @@ class Booking(PublicIdModel, TimestampedModel):
 
     pnr = models.CharField(max_length=6, unique=True)
     user = models.ForeignKey(
-        "accounts.User", on_delete=models.SET_NULL, null=True, blank=True,
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="bookings",
     )
     agency = models.ForeignKey(
-        "accounts.Agency", on_delete=models.SET_NULL, null=True, blank=True,
+        "accounts.Agency",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="bookings",
     )
     status = models.CharField(
         max_length=20, choices=BookingStatus.choices, default=BookingStatus.DRAFT
     )
-    trip_type = models.CharField(
-        max_length=12, choices=TripType.choices, default=TripType.ONE_WAY
-    )
+    trip_type = models.CharField(max_length=12, choices=TripType.choices, default=TripType.ONE_WAY)
     currency = models.CharField(max_length=3, default="USD")
     base_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
     tax_amount = models.DecimalField(max_digits=12, decimal_places=2, default=0)
@@ -116,7 +122,10 @@ class Booking(PublicIdModel, TimestampedModel):
     contact_email = models.EmailField()
     contact_phone = models.CharField(max_length=32, blank=True)
     promo_code = models.ForeignKey(
-        "pricing.PromoCode", on_delete=models.SET_NULL, null=True, blank=True,
+        "pricing.PromoCode",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="bookings",
     )
     hold_expires_at = models.DateTimeField(null=True, blank=True)
@@ -154,7 +163,10 @@ class BookingSegment(TimestampedModel):
     rbd = models.CharField(max_length=1)
     fare_basis = models.CharField(max_length=16, blank=True)
     fare_family = models.ForeignKey(
-        "pricing.FareFamily", on_delete=models.SET_NULL, null=True, blank=True,
+        "pricing.FareFamily",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="booking_segments",
     )
     marketing_flight_number = models.CharField(max_length=8)
@@ -165,9 +177,7 @@ class BookingSegment(TimestampedModel):
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(
-                fields=["booking", "sequence"], name="uniq_segment_sequence"
-            )
+            models.UniqueConstraint(fields=["booking", "sequence"], name="uniq_segment_sequence")
         ]
         indexes = [models.Index(fields=["flight"], name="idx_segment_flight")]
         ordering = ["sequence"]
@@ -212,9 +222,7 @@ class InventoryHold(TimestampedModel):
         Booking, on_delete=models.CASCADE, null=True, blank=True, related_name="holds"
     )
     offer_id = models.UUIDField()
-    flight = models.ForeignKey(
-        "inventory.Flight", on_delete=models.PROTECT, related_name="holds"
-    )
+    flight = models.ForeignKey("inventory.Flight", on_delete=models.PROTECT, related_name="holds")
     cabin = models.CharField(max_length=16, choices=Cabin.choices)
     rbd = models.CharField(max_length=1)
     seats = models.PositiveSmallIntegerField()

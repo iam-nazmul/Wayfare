@@ -50,8 +50,7 @@ def exchange_tickets(
     _swap_inventory(booking, segments)
 
     old_tickets = {
-        ticket.passenger_id: ticket
-        for ticket in booking.tickets.filter(status=TicketStatus.ISSUED)
+        ticket.passenger_id: ticket for ticket in booking.tickets.filter(status=TicketStatus.ISSUED)
     }
     airline = segments[0].flight.airline
     issued_at = timezone.now()
@@ -98,9 +97,7 @@ def exchange_tickets(
         )
         reissued.append(ticket)
 
-    booking.segments.filter(id__in=[s.id for s in segments]).update(
-        status=SegmentStatus.CONFIRMED
-    )
+    booking.segments.filter(id__in=[s.id for s in segments]).update(status=SegmentStatus.CONFIRMED)
     Booking.objects.filter(pk=booking.pk).update(hold_expires_at=None)
     transition(booking, BookingStatus.TICKETED, actor=actor, reason="exchange ticketed")
 
@@ -115,9 +112,7 @@ def exchange_tickets(
         },
     )
 
-    logger.info(
-        "tickets_exchanged", extra={"pnr": booking.pnr, "count": len(reissued)}
-    )
+    logger.info("tickets_exchanged", extra={"pnr": booking.pnr, "count": len(reissued)})
     return reissued
 
 
@@ -142,9 +137,7 @@ def _swap_inventory(booking: Booking, new_segments: list) -> None:
                 for hold in holds
             ]
         )
-        booking.holds.filter(id__in=[hold.id for hold in holds]).update(
-            released_at=timezone.now()
-        )
+        booking.holds.filter(id__in=[hold.id for hold in holds]).update(released_at=timezone.now())
 
     superseded = list(
         booking.segments.filter(status=SegmentStatus.CONFIRMED).exclude(id__in=new_ids)

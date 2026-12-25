@@ -1,3 +1,4 @@
+import contextlib
 from contextlib import contextmanager
 
 import redis
@@ -30,7 +31,5 @@ def redis_lock(key: str, timeout: int = 60, blocking_timeout: int = 10):
     try:
         yield
     finally:
-        try:
+        with contextlib.suppress(redis.exceptions.LockError):
             lock.release()
-        except redis.exceptions.LockError:
-            pass

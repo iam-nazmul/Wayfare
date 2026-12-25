@@ -10,8 +10,15 @@ class TicketCouponInline(admin.TabularInline):
 
 @admin.register(Ticket)
 class TicketAdmin(admin.ModelAdmin):
-    list_display = ("ticket_number", "booking", "passenger", "status", "total_amount",
-                    "currency", "issued_at")
+    list_display = (
+        "ticket_number",
+        "booking",
+        "passenger",
+        "status",
+        "total_amount",
+        "currency",
+        "issued_at",
+    )
     list_filter = ("status", "issuing_airline")
     search_fields = ("ticket_number", "booking__pnr")
     inlines = [TicketCouponInline]

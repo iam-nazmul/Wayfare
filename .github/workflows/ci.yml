@@ -47,12 +47,14 @@ jobs:
       - uses: astral-sh/setup-uv@v5
         with:
           enable-cache: true
+          cache-dependency-glob: backend/pyproject.toml
 
-      - name: Set up Python
-        run: uv python install 3.13
-
+      # The runner's own Python is externally managed, so `uv pip install --system` is refused.
       - name: Install dependencies
-        run: uv pip install --system -r pyproject.toml --extra dev
+        run: |
+          uv venv --python 3.13
+          uv pip install -r pyproject.toml --extra dev
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
 
       - name: Lint
         run: |

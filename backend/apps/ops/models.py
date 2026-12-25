@@ -41,7 +41,10 @@ class AuditLog(TimestampedModel):
     """Who changed what, and what it looked like either side of the change."""
 
     actor = models.ForeignKey(
-        "accounts.User", on_delete=models.SET_NULL, null=True, blank=True,
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="audit_entries",
     )
     actor_type = models.CharField(max_length=20, default="SYSTEM")
@@ -110,9 +113,7 @@ class RebookOption(PublicIdModel, TimestampedModel):
     option sitting in an inbox for a day is a suggestion, not a reservation.
     """
 
-    disruption = models.ForeignKey(
-        Disruption, on_delete=models.CASCADE, related_name="options"
-    )
+    disruption = models.ForeignKey(Disruption, on_delete=models.CASCADE, related_name="options")
     booking = models.ForeignKey(
         "booking.Booking", on_delete=models.CASCADE, related_name="rebook_options"
     )

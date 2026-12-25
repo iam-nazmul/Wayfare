@@ -5,7 +5,6 @@ import time
 from dataclasses import dataclass
 from datetime import date
 
-from django.conf import settings
 from django.core.cache import cache
 from django.utils import timezone
 
@@ -54,10 +53,16 @@ class SearchParams:
         digest = hashlib.sha256(
             json.dumps(
                 {
-                    "o": self.origin, "d": self.destination,
-                    "dep": str(self.depart_date), "ret": str(self.return_date),
-                    "a": self.adults, "c": self.children, "i": self.infants,
-                    "cab": self.cabin, "cur": self.currency, "stops": self.max_stops,
+                    "o": self.origin,
+                    "d": self.destination,
+                    "dep": str(self.depart_date),
+                    "ret": str(self.return_date),
+                    "a": self.adults,
+                    "c": self.children,
+                    "i": self.infants,
+                    "cab": self.cabin,
+                    "cur": self.currency,
+                    "stops": self.max_stops,
                 },
                 sort_keys=True,
             ).encode()
@@ -65,7 +70,9 @@ class SearchParams:
         return f"wf:search:{digest}"
 
 
-def run_search(params: SearchParams, *, session_id: str = "", user=None) -> tuple[SearchQuery, list[Offer], bool]:
+def run_search(
+    params: SearchParams, *, session_id: str = "", user=None
+) -> tuple[SearchQuery, list[Offer], bool]:
     """Price every viable itinerary for one slice.
 
     Returns ``(search_query, offers, partial)``. Read-only apart from the thin SearchQuery row

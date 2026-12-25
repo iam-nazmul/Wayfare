@@ -91,7 +91,9 @@ class Fare(TimestampedModel):
             models.CheckConstraint(
                 condition=Q(valid_to__gte=F("valid_from")), name="fare_validity_range"
             ),
-            models.CheckConstraint(condition=Q(base_amount__gte=0), name="fare_amount_non_negative"),
+            models.CheckConstraint(
+                condition=Q(base_amount__gte=0), name="fare_amount_non_negative"
+            ),
         ]
 
     def __str__(self) -> str:
@@ -176,7 +178,10 @@ class PromoCode(TimestampedModel):
 class PromoRedemption(TimestampedModel):
     promo = models.ForeignKey(PromoCode, on_delete=models.CASCADE, related_name="redemptions")
     user = models.ForeignKey(
-        "accounts.User", on_delete=models.SET_NULL, null=True, blank=True,
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="promo_redemptions",
     )
     booking_pnr = models.CharField(max_length=6, blank=True)

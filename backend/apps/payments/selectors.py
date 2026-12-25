@@ -32,9 +32,7 @@ def refund_queue(status: str = ""):
 
 
 def refund_or_404(public_id) -> Refund:
-    refund = Refund.objects.select_related("booking", "payment").filter(
-        public_id=public_id
-    ).first()
+    refund = Refund.objects.select_related("booking", "payment").filter(public_id=public_id).first()
     if refund is None:
         raise NotFound("No refund matches that id.")
     return refund

@@ -24,7 +24,11 @@ def round_trip(client, make_flight, make_fare):
     """Two dated flights and the fares to price them, out and back."""
     outbound = make_flight(days_ahead=20, capacity=10, rbd="Y", flight_number="101")
     inbound = make_flight(
-        origin="DXB", destination="DAC", days_ahead=27, capacity=10, rbd="Y",
+        origin="DXB",
+        destination="DAC",
+        days_ahead=27,
+        capacity=10,
+        rbd="Y",
         flight_number="102",
     )
     make_fare(rbd="Y", amount="200.00")
@@ -127,8 +131,7 @@ def test_a_one_way_booking_still_takes_a_single_offer_id(client, round_trip):
         {
             "offer_id": str(round_trip["offer_ids"][0]),
             "passengers": [
-                {"type": "ADT", "first_name": "Nazmul", "last_name": "Islam",
-                 "dob": "1990-05-14"}
+                {"type": "ADT", "first_name": "Nazmul", "last_name": "Islam", "dob": "1990-05-14"}
             ],
             "contact": {"email": "traveller@example.com"},
         },
@@ -141,9 +144,7 @@ def test_a_one_way_booking_still_takes_a_single_offer_id(client, round_trip):
 
 
 def test_sending_both_forms_is_rejected(client, round_trip):
-    response = book(
-        client, round_trip["offer_ids"], offer_id=str(round_trip["offer_ids"][0])
-    )
+    response = book(client, round_trip["offer_ids"], offer_id=str(round_trip["offer_ids"][0]))
 
     assert response.status_code == 422
     assert response.data["code"] == "validation_error"

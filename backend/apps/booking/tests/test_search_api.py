@@ -39,9 +39,7 @@ def payload(flight, **overrides):
 
 
 def test_search_is_public_and_returns_priced_offers(client, priced_flight):
-    response = client.post(
-        reverse("v1:search-flights"), payload(priced_flight), format="json"
-    )
+    response = client.post(reverse("v1:search-flights"), payload(priced_flight), format="json")
     assert response.status_code == 200
 
     offers = response.data["slices"][0]["offers"]
@@ -51,9 +49,7 @@ def test_search_is_public_and_returns_priced_offers(client, priced_flight):
 
 
 def test_money_is_serialized_as_decimal_strings(client, priced_flight):
-    response = client.post(
-        reverse("v1:search-flights"), payload(priced_flight), format="json"
-    )
+    response = client.post(reverse("v1:search-flights"), payload(priced_flight), format="json")
     total = response.data["slices"][0]["offers"][0]["total"]
     assert isinstance(total["amount"], str)
     assert total["amount"] == "200.00"
@@ -116,16 +112,12 @@ def test_sold_out_flight_produces_no_offers(client, priced_flight):
     CabinConfig.objects.filter(flight=priced_flight).update(seats_sold=10)
     BookingClass.objects.filter(flight=priced_flight).update(sold=10)
 
-    response = client.post(
-        reverse("v1:search-flights"), payload(priced_flight), format="json"
-    )
+    response = client.post(reverse("v1:search-flights"), payload(priced_flight), format="json")
     assert response.status_code == 200
     assert response.data["slices"][0]["offers"] == []
 
 
-def test_advance_purchase_gated_bucket_falls_back_to_the_next_class(
-    client, make_flight, make_fare
-):
+def test_advance_purchase_gated_bucket_falls_back_to_the_next_class(client, make_flight, make_fare):
     """The cheapest bucket is unqualified this close in, so the flight sells one class up."""
     from apps.inventory.models import BookingClass, CabinConfig
 
@@ -149,9 +141,7 @@ def test_advance_purchase_gated_bucket_falls_back_to_the_next_class(
     assert offers[0]["total"] == {"amount": "200.00", "currency": "USD"}
 
 
-def test_no_qualifying_fare_on_any_open_class_produces_no_offers(
-    client, make_flight, make_fare
-):
+def test_no_qualifying_fare_on_any_open_class_produces_no_offers(client, make_flight, make_fare):
     flight = make_flight(days_ahead=2, capacity=10, rbd="L", flight_number="102")
     make_fare(rbd="L", amount="80.00", advance_purchase_days=3)
 

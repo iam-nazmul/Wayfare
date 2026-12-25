@@ -38,9 +38,7 @@ def search_offer(client: APIClient, origin: str, destination: str, day) -> str:
         reverse("v1:search-flights"),
         {
             "trip_type": "ONE_WAY",
-            "slices": [
-                {"origin": origin, "destination": destination, "date": day.isoformat()}
-            ],
+            "slices": [{"origin": origin, "destination": destination, "date": day.isoformat()}],
             "passengers": {"adults": 1, "children": 0, "infants": 0},
             "cabin": "ECONOMY",
             "currency": "USD",
@@ -52,9 +50,7 @@ def search_offer(client: APIClient, origin: str, destination: str, day) -> str:
 
 
 def post_booking(client: APIClient, body: dict, key: str):
-    return client.post(
-        reverse("v1:booking-create"), body, format="json", HTTP_IDEMPOTENCY_KEY=key
-    )
+    return client.post(reverse("v1:booking-create"), body, format="json", HTTP_IDEMPOTENCY_KEY=key)
 
 
 def one_way_body(offer_id: str) -> dict:
@@ -109,9 +105,7 @@ def test_the_last_seat_is_sold_once_through_the_api(make_flight, make_fare):
 
     def book(_index: int) -> int:
         # A client per thread: APIClient is not built to be shared across them.
-        return post_booking(
-            APIClient(), one_way_body(offer_id), str(uuid.uuid4())
-        ).status_code
+        return post_booking(APIClient(), one_way_body(offer_id), str(uuid.uuid4())).status_code
 
     outcomes = race(book)
 
@@ -133,7 +127,11 @@ def test_losing_the_return_leg_leaves_no_outbound_seat_held(make_flight, make_fa
     """
     outbound = make_flight(days_ahead=20, capacity=THREADS, rbd="Y", flight_number="101")
     inbound = make_flight(
-        origin="DXB", destination="DAC", days_ahead=27, capacity=1, rbd="Y",
+        origin="DXB",
+        destination="DAC",
+        days_ahead=27,
+        capacity=1,
+        rbd="Y",
         flight_number="102",
     )
     make_fare(rbd="Y", amount="200.00")
@@ -254,9 +252,7 @@ def test_a_failed_request_frees_its_key_for_a_retry(make_flight, make_fare):
 
 
 @pytest.mark.django_db(transaction=True)
-def test_a_webhook_delivered_twice_at_once_charges_once(
-    make_flight, make_fare, celery_eager
-):
+def test_a_webhook_delivered_twice_at_once_charges_once(make_flight, make_fare, celery_eager):
     """Providers redeliver, sometimes concurrently. The unique index is what decides."""
     flight = make_flight(days_ahead=20, capacity=5, rbd="Y")
     make_fare(rbd="Y", amount="200.00")
@@ -292,12 +288,16 @@ def test_a_webhook_delivered_twice_at_once_charges_once(
     signature = provider.sign(body)
 
     def deliver(_index: int) -> int:
-        return APIClient().post(
-            reverse("v1:payment-webhook", args=["sandbox"]),
-            data=body,
-            content_type="application/json",
-            HTTP_X_WAYFARE_SIGNATURE=signature,
-        ).status_code
+        return (
+            APIClient()
+            .post(
+                reverse("v1:payment-webhook", args=["sandbox"]),
+                data=body,
+                content_type="application/json",
+                HTTP_X_WAYFARE_SIGNATURE=signature,
+            )
+            .status_code
+        )
 
     outcomes = race(deliver, threads=2)
 
@@ -326,9 +326,7 @@ def test_guest_retrieval_is_rate_limited(make_flight, make_fare):
     cache.clear()
 
     url = reverse("v1:booking-detail", args=[pnr])
-    statuses = [
-        APIClient().get(url, {"last_name": "Wrong"}).status_code for _ in range(7)
-    ]
+    statuses = [APIClient().get(url, {"last_name": "Wrong"}).status_code for _ in range(7)]
 
     assert 429 in statuses, statuses
     # The configured bucket is 5 per 15 minutes, so the sixth attempt is the first refusal.

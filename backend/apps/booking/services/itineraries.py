@@ -99,9 +99,7 @@ def build_itineraries(
     return filtered[:limit]
 
 
-def _with_connections(
-    origin: str, destination: str, day: date, max_stops: int
-) -> list[Itinerary]:
+def _with_connections(origin: str, destination: str, day: date, max_stops: int) -> list[Itinerary]:
     results: list[Itinerary] = []
 
     for first in connections_from(origin, day):
@@ -129,9 +127,7 @@ def _with_connections(
                     )
                 )
                 third_end = second.arrival_utc + timedelta(hours=MAX_CONNECT_HOURS)
-                for third in onward_flights(
-                    second.destination_airport_id, third_start, third_end
-                ):
+                for third in onward_flights(second.destination_airport_id, third_start, third_end):
                     if third.destination_airport_id == destination:
                         results.append(Itinerary((first, second, third)))
 
@@ -145,17 +141,13 @@ def _backtracks(itinerary: Itinerary) -> bool:
 
     final = itinerary.flights[-1].destination_airport
     start = itinerary.flights[0].origin_airport
-    direct_km = great_circle_km(
-        start.latitude, start.longitude, final.latitude, final.longitude
-    )
+    direct_km = great_circle_km(start.latitude, start.longitude, final.latitude, final.longitude)
     if direct_km == 0:
         return False
 
     for flight in itinerary.flights[:-1]:
         stop = flight.destination_airport
-        remaining = great_circle_km(
-            stop.latitude, stop.longitude, final.latitude, final.longitude
-        )
+        remaining = great_circle_km(stop.latitude, stop.longitude, final.latitude, final.longitude)
         if remaining > direct_km * (1 + BACKTRACK_TOLERANCE):
             return True
 

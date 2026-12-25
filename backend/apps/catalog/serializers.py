@@ -11,8 +11,15 @@ class AirportSerializer(serializers.ModelSerializer):
     class Meta:
         model = Airport
         fields = [
-            "iata_code", "icao_code", "name", "city", "country", "country_code",
-            "timezone", "latitude", "longitude",
+            "iata_code",
+            "icao_code",
+            "name",
+            "city",
+            "country",
+            "country_code",
+            "timezone",
+            "latitude",
+            "longitude",
         ]
 
 

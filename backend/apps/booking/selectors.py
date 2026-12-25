@@ -30,13 +30,9 @@ def bookings_for(actor) -> QuerySet[Booking]:
     if actor is None or not getattr(actor, "is_authenticated", False):
         return bookings_base().none()
 
-    agency_ids = list(
-        actor.agency_memberships.values_list("agency_id", flat=True)
-    )
+    agency_ids = list(actor.agency_memberships.values_list("agency_id", flat=True))
     if agency_ids:
-        return bookings_base().filter(agency_id__in=agency_ids) | bookings_base().filter(
-            user=actor
-        )
+        return bookings_base().filter(agency_id__in=agency_ids) | bookings_base().filter(user=actor)
 
     return bookings_base().filter(user=actor)
 

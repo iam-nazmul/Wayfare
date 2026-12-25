@@ -1,3 +1,5 @@
+import contextlib
+
 from drf_spectacular.utils import extend_schema
 from rest_framework import status, viewsets
 from rest_framework.permissions import AllowAny, IsAuthenticated
@@ -16,9 +18,7 @@ class RegisterView(APIView):
     permission_classes = [AllowAny]  # public sign-up is the product's front door
     throttle_scope = "login"
 
-    @extend_schema(
-        request=RegisterSerializer, responses={201: UserSerializer}, tags=["auth"]
-    )
+    @extend_schema(request=RegisterSerializer, responses={201: UserSerializer}, tags=["auth"])
     def post(self, request):
         serializer = RegisterSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
@@ -46,10 +46,9 @@ class LogoutView(APIView):
     def post(self, request):
         token = request.data.get("refresh")
         if token:
-            try:
+            # Already expired or blacklist app not installed — logout is still complete.
+            with contextlib.suppress(TokenError, AttributeError):
                 RefreshToken(token).blacklist()
-            except (TokenError, AttributeError):
-                pass  # already expired or blacklist app not installed — logout is still complete
         return Response(status=status.HTTP_204_NO_CONTENT)
 
 
@@ -60,9 +59,7 @@ class MeView(APIView):
     def get(self, request):
         return Response(UserSerializer(request.user).data)
 
-    @extend_schema(
-        request=UserSerializer, responses={200: UserSerializer}, tags=["accounts"]
-    )
+    @extend_schema(request=UserSerializer, responses={200: UserSerializer}, tags=["accounts"])
     def patch(self, request):
         serializer = UserSerializer(request.user, data=request.data, partial=True)
         serializer.is_valid(raise_exception=True)

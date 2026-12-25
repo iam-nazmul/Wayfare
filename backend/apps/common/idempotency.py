@@ -21,9 +21,7 @@ STALE_AFTER = timedelta(seconds=60)
 
 
 def body_hash(payload) -> str:
-    return hashlib.sha256(
-        json.dumps(payload, sort_keys=True, default=str).encode()
-    ).hexdigest()
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, default=str).encode()).hexdigest()
 
 
 def idempotent(scope: str):
@@ -101,9 +99,7 @@ def _claim(scope: str, key: str, digest: str) -> tuple[IdempotencyKey | None, Re
         raise IdempotencyInProgress(f"Key {key} is in use. Retry in a moment.")
 
     if existing.request_hash != digest:
-        raise IdempotencyKeyReuse(
-            f"Key {key} was already used for a different {scope} request."
-        )
+        raise IdempotencyKeyReuse(f"Key {key} was already used for a different {scope} request.")
 
     if existing.response_status != IN_PROGRESS:
         return None, Response(existing.response_body, status=existing.response_status)
@@ -114,9 +110,9 @@ def _claim(scope: str, key: str, digest: str) -> tuple[IdempotencyKey | None, Re
         )
 
     # The owner died mid-flight. Guarded on the status so only one taker wins.
-    taken = IdempotencyKey.objects.filter(
-        pk=existing.pk, response_status=IN_PROGRESS
-    ).update(created_at=timezone.now())
+    taken = IdempotencyKey.objects.filter(pk=existing.pk, response_status=IN_PROGRESS).update(
+        created_at=timezone.now()
+    )
     if not taken:
         raise IdempotencyInProgress(f"Key {key} is in use. Retry in a moment.")
 

@@ -142,9 +142,8 @@ class OpsFlightViewSet(viewsets.ModelViewSet):
         data = serializer.validated_data
 
         with transaction.atomic():
-            cabin_config = (
-                CabinConfig.objects.select_for_update()
-                .get(flight=flight, cabin=data["cabin"])
+            cabin_config = CabinConfig.objects.select_for_update().get(
+                flight=flight, cabin=data["cabin"]
             )
 
             if "capacity" in data:
@@ -171,8 +170,10 @@ class OpsFlightViewSet(viewsets.ModelViewSet):
                 if "authorised" in entry:
                     if int(entry["authorised"]) < booking_class.sold:
                         return Response(
-                            {"detail": f"Class {booking_class.rbd} already sold "
-                                       f"{booking_class.sold} seats."},
+                            {
+                                "detail": f"Class {booking_class.rbd} already sold "
+                                f"{booking_class.sold} seats."
+                            },
                             status=status.HTTP_409_CONFLICT,
                         )
                     booking_class.authorised = int(entry["authorised"])

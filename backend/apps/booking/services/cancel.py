@@ -97,9 +97,7 @@ def cancel_booking(booking: Booking, *, actor=None, reason: str = "") -> Cancell
     if quote.refundable.amount > 0:
         from apps.payments.services.refunds import request_refund
 
-        transition(
-            booking, BookingStatus.REFUND_PENDING, actor=actor, reason="refund raised"
-        )
+        transition(booking, BookingStatus.REFUND_PENDING, actor=actor, reason="refund raised")
         refund = request_refund(booking, quote, actor=actor, reason=reason)
 
     emit(
@@ -124,9 +122,7 @@ def cancel_booking(booking: Booking, *, actor=None, reason: str = "") -> Cancell
         },
     )
 
-    return CancellationResult(
-        booking=booking, quote=quote, refund=refund, voided=voided
-    )
+    return CancellationResult(booking=booking, quote=quote, refund=refund, voided=voided)
 
 
 def _void_quote(booking: Booking, quote: RefundQuote) -> RefundQuote:
@@ -161,9 +157,7 @@ def _release_inventory(booking: Booking) -> None:
             for hold in holds
         ]
         release(requests)
-        booking.holds.filter(id__in=[hold.id for hold in holds]).update(
-            released_at=timezone.now()
-        )
+        booking.holds.filter(id__in=[hold.id for hold in holds]).update(released_at=timezone.now())
         return
 
     if not was_sold:

@@ -18,19 +18,11 @@ def refresh_exchange_rates() -> int:
     so re-running on a day already covered is a no-op.
     """
     today = timezone.now().date()
-    pairs = (
-        ExchangeRate.objects.values_list("base", "quote")
-        .order_by("base", "quote")
-        .distinct()
-    )
+    pairs = ExchangeRate.objects.values_list("base", "quote").order_by("base", "quote").distinct()
 
     created = 0
     for base, quote in pairs:
-        latest = (
-            ExchangeRate.objects.filter(base=base, quote=quote)
-            .order_by("-valid_from")
-            .first()
-        )
+        latest = ExchangeRate.objects.filter(base=base, quote=quote).order_by("-valid_from").first()
         if latest is None or latest.valid_from >= today:
             continue
         ExchangeRate.objects.get_or_create(

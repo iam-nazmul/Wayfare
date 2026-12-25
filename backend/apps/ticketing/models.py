@@ -19,9 +19,7 @@ class Ticket(PublicIdModel, TimestampedModel):
     """One e-ticket per passenger, with one coupon per flown segment."""
 
     ticket_number = models.CharField(max_length=13, unique=True)
-    booking = models.ForeignKey(
-        "booking.Booking", on_delete=models.PROTECT, related_name="tickets"
-    )
+    booking = models.ForeignKey("booking.Booking", on_delete=models.PROTECT, related_name="tickets")
     passenger = models.ForeignKey(
         "booking.Passenger", on_delete=models.PROTECT, related_name="tickets"
     )
@@ -30,7 +28,10 @@ class Ticket(PublicIdModel, TimestampedModel):
     )
     issued_at = models.DateTimeField()
     issued_by = models.ForeignKey(
-        "accounts.User", on_delete=models.SET_NULL, null=True, blank=True,
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="tickets_issued",
     )
     status = models.CharField(
@@ -77,9 +78,7 @@ class TicketCoupon(TimestampedModel):
 
     class Meta:
         constraints = [
-            models.UniqueConstraint(
-                fields=["ticket", "coupon_number"], name="uniq_coupon_number"
-            )
+            models.UniqueConstraint(fields=["ticket", "coupon_number"], name="uniq_coupon_number")
         ]
         ordering = ["coupon_number"]
 
@@ -93,7 +92,10 @@ class TicketEvent(TimestampedModel):
     ticket = models.ForeignKey(Ticket, on_delete=models.CASCADE, related_name="events")
     event_type = models.CharField(max_length=16, choices=TicketEventType.choices)
     actor = models.ForeignKey(
-        "accounts.User", on_delete=models.SET_NULL, null=True, blank=True,
+        "accounts.User",
+        on_delete=models.SET_NULL,
+        null=True,
+        blank=True,
         related_name="ticket_events",
     )
     payload = models.JSONField(default=dict, blank=True)

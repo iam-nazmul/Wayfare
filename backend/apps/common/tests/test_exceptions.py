@@ -1,4 +1,3 @@
-import pytest
 from rest_framework import status
 from rest_framework.exceptions import NotAuthenticated, ValidationError
 

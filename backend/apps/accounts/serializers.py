@@ -10,8 +10,15 @@ class UserSerializer(serializers.ModelSerializer):
     class Meta:
         model = User
         fields = [
-            "public_id", "email", "first_name", "last_name",
-            "phone", "locale", "mfa_enabled", "roles", "is_staff",
+            "public_id",
+            "email",
+            "first_name",
+            "last_name",
+            "phone",
+            "locale",
+            "mfa_enabled",
+            "roles",
+            "is_staff",
         ]
         #: `is_staff` is exposed so the SPA can gate the ops nav. It is not the authorisation —
         #: every /ops endpoint checks the role server-side regardless of what the client renders.
@@ -46,9 +53,18 @@ class TravellerSerializer(serializers.ModelSerializer):
     class Meta:
         model = Traveller
         fields = [
-            "public_id", "first_name", "last_name", "dob", "gender", "nationality",
-            "doc_type", "doc_number", "doc_expiry", "doc_issuing_country",
-            "frequent_flyer_number", "is_primary",
+            "public_id",
+            "first_name",
+            "last_name",
+            "dob",
+            "gender",
+            "nationality",
+            "doc_type",
+            "doc_number",
+            "doc_expiry",
+            "doc_issuing_country",
+            "frequent_flyer_number",
+            "is_primary",
         ]
         read_only_fields = ["public_id"]
         extra_kwargs = {"doc_number": {"write_only": True}}
