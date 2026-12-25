@@ -1,11 +1,10 @@
 # Wayfare
 
-Search, book, and manage flights — from fare search through payment, e-ticket, check-in, and
-refunds.
+Search, book, and manage flights — from fare search through payment, e-ticket, changes, and refunds.
 
-Wayfare runs the whole commercial life of a seat: schedules and seat inventory, fare products and
-taxes, booking with a real PNR, card payment, e-ticket issuance with per-segment coupons, seat
-selection, check-in and boarding passes, plus changes, cancellations, and refunds.
+Wayfare runs the commercial life of a seat: schedules and seat inventory, fare products and taxes,
+booking with a real PNR, card payment, e-ticket issuance with per-segment coupons, plus changes,
+cancellations, refunds, and rebooking after a disruption.
 
 ## Run it
 
@@ -26,7 +25,7 @@ Then open:
 | Storefront | http://localhost |
 | API documentation | http://localhost/api/docs/ |
 | Admin | http://localhost/admin/ |
-| Email inbox (dev) | http://localhost:8025 |
+| Email inbox (dev; empty for now, see [Not built yet](#not-built-yet)) | http://localhost:8025 |
 | Background jobs | http://localhost:5555 |
 
 `make down` stops everything and keeps your data. `make clean` also deletes it.
@@ -40,6 +39,7 @@ Then open:
 | Traveller | demo@wayfare.local | `wayfare-demo-1` |
 | Agency agent | agency@wayfare.local | `wayfare-demo-1` |
 | Airline ops | ops@wayfare.local | `wayfare-demo-1` |
+| Site admin (for /admin) | admin@wayfare.local | `wayfare-demo-1` |
 
 ## Test payments
 
@@ -49,18 +49,33 @@ Dev runs a sandbox payment provider — no real money, no real card processor. U
 |---|---|
 | 4242 4242 4242 4242 | Payment succeeds |
 | 4000 0000 0000 0002 | Card declined |
-| 4000 0000 0000 3220 | Asks for 3-D Secure |
+| 4000 0000 0000 3220 | Asks for 3-D Secure, then stops: that step is not built yet |
 
 ## What you can do
 
-- **Search** one-way, return, and multi-city trips, with connections and a cheapest-fare calendar.
-- **Book** for adults, children, and infants, with travel documents and special service requests.
-- **Add extras** — seats, bags, meals, priority boarding.
-- **Pay** by card, or on agency credit if you book as an agency.
-- **Manage** a booking with your reference and surname: change flights, cancel, request a refund.
-- **Check in** from 48 hours before departure and download a boarding pass.
-- **Run the airline side** from the ops console: schedules, seat inventory, fares, passenger
-  manifests, refund approvals, and reporting.
+- **Search** one-way and return trips, with connections.
+- **Book** for adults, children, and infants. Seats are held while you pay.
+- **Pay** by card, using the test numbers above.
+- **Get your e-ticket** with a coupon for each flight, and print it or save it as a PDF from the
+  browser.
+- **Manage** a booking with your reference and surname: change flights, or see what you would get
+  back and cancel.
+- **Rebook** when the airline disrupts your flight.
+- **Run the airline side** from the ops console at http://localhost/ops: reports, refund approvals,
+  and disruptions. Schedules, flights, and seat maps are managed in the admin.
+
+Multi-city search and the cheapest-fare calendar work through the
+[API](http://localhost/api/docs/) but have no screen yet.
+
+## Not built yet
+
+- Check-in and boarding passes
+- Extras: seat selection, bags, meals, priority boarding
+- Special service requests
+- A screen for editing fares (they come from the demo data)
+- Paying on agency credit
+- Real card payments, and the 3-D Secure step
+- Emails, including booking confirmations
 
 ## Commands
 
@@ -79,9 +94,9 @@ make migrate   apply database migrations   make help      list every command
 
 ## Project status
 
-Under active development, built milestone by milestone (see [SPEC.md](SPEC.md) §16). Milestone M0
-— the foundation, containers, API skeleton, and CI — is complete. Search, booking, payment, and
-ticketing land in M2–M4.
+Under active development. You can search, book, pay with a test card, get a ticket, and change or
+cancel it. It is not ready for real sales: see [Not built yet](#not-built-yet). The full plan is in
+[SPEC.md](SPEC.md) §16.
 
 ## Licence
 
